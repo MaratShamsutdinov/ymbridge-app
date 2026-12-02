@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1896 830" width="1896" height="830">
+<defs><filter id="soft" x="-20%" y="-80%" width="140%" height="260%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="11"/></filter></defs>
+<g fill="#fff" filter="url(#soft)">
+<path d="M-60 567L931 422L1356 350L1370 391L939 469L-60 646Z"/>
+<path d="M1345 356L1950 138L1950 268L1374 400Z"/>
+<path d="M1368 394L1950 330L1950 412L1385 429Z" opacity=".82"/>
+<path d="M1379 425L1950 478L1950 612L1395 451Z" opacity=".65"/>
+</g></svg>

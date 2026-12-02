@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" color="#e1e2db" role="img" aria-labelledby="title">
+  <title id="title">Управление воспроизведением</title>
+  <g id="registration-marks" fill="#292a27">
+    <rect x="1.5" y="1.5" width="4" height="4"/>
+    <rect x="90.5" y="1.5" width="4" height="4"/>
+    <rect x="1.5" y="90.5" width="4" height="4"/>
+    <rect x="90.5" y="90.5" width="4" height="4"/>
+  </g>
+  <rect id="badge-background" x="8" y="8" width="80" height="80" fill="#171817"/>
+  <g id="play-pause" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="miter">
+    <path id="play" d="M28 34 50 48 28 62Z"/>
+    <rect id="pause-left" x="56" y="34" width="3" height="28"/>
+    <rect id="pause-right" x="65" y="34" width="3" height="28"/>
+  </g>
+</svg>

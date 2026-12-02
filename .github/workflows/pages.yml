@@ -1,0 +1,50 @@
+name: Publish YM Bridge
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch and verify the published release
+        shell: bash
+        run: |
+          cd site
+          while read -r digest file; do
+            case "$file" in
+              ym-assets/*.mp4)
+                mkdir -p "$(dirname "$file")"
+                curl --fail --silent --show-error --location --retry 4 \
+                  --output "$file" "https://media.ymbridge.app/$file"
+                ;;
+            esac
+          done < ../release.sha256
+          sha256sum --check --quiet ../release.sha256
+      - run: python3 prepare-pages.py
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

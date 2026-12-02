@@ -1,0 +1,33 @@
+/* Only shared brand slots; artwork keeps the approved vector proportions. */
+.footer[data-ym-identity] .footer-logo .ym-symbol {
+  width: 72px;
+  height: 44px;
+}
+.footer[data-ym-identity] .footer-title {
+  height: auto;
+}
+.footer[data-ym-identity] .footer-title .ym-wordmark {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+}
+.footer[data-ym-identity] .footer-copy {
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.footer[data-ym-identity] .footer-copy .copy-item {
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+[data-ym-identity-hidden] {
+  display: none !important;
+}
+@media (max-width: 749px) {
+  .footer[data-ym-identity] .footer-copy .copy-item {
+    white-space: normal;
+  }
+}

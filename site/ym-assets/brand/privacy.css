@@ -1,0 +1,89 @@
+/* The approved policy uses the existing hero, rich-text section and footer.
+   Keep its text readable independently of the site's viewport-scaled rem. */
+.is-page[data-ym-privacy] .heroDefault .heroDefault-title {
+  width: 100%;
+  font-size: clamp(32px, 5.2vw, 76px);
+  line-height: 1.08;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+.is-page[data-ym-privacy] .heroDefault .label-title {
+  font-size: 26px;
+  line-height: 1.15;
+}
+.is-page[data-ym-privacy] .heroDefault .label-description {
+  line-height: 1.5;
+}
+.is-page[data-ym-privacy] .rich-text {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  padding-block: 48px 80px;
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+.is-page[data-ym-privacy] .rich-text p,
+.is-page[data-ym-privacy] .rich-text ul {
+  margin: 0 0 20px;
+  font-size: inherit;
+  line-height: inherit;
+}
+.is-page[data-ym-privacy] .rich-text h2 {
+  margin: 40px 0 16px;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 400;
+  text-transform: none;
+}
+.is-page[data-ym-privacy] .rich-text ul {
+  padding-left: 1.4em;
+  list-style: disc outside;
+}
+.is-page[data-ym-privacy] .rich-text li {
+  display: list-item;
+  margin-block: 8px;
+  list-style: inherit;
+}
+.is-page[data-ym-privacy] .rich-text strong {
+  font-weight: 600;
+}
+.is-page[data-ym-privacy] .rich-text a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.is-page[data-ym-privacy] .rich-text a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.is-page[data-ym-privacy] .rich-text .translation-note {
+  font-size: 14px;
+}
+.is-page[data-ym-privacy] .rich-text .document-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid currentColor;
+}
+@media (min-width: 1280px) {
+  .is-page[data-ym-privacy] .heroDefault .heroDefault-title {
+    max-width: calc(100% - 40rem);
+  }
+}
+@media (max-width: 749px) {
+  .is-page[data-ym-privacy] .heroDefault .heroDefault-title {
+    font-size: clamp(26px, 7.1vw, 48px);
+  }
+  .is-page[data-ym-privacy] .rich-text {
+    padding-block: 32px 56px;
+  }
+  .is-page[data-ym-privacy] .rich-text h2 {
+    font-size: 24px;
+  }
+}

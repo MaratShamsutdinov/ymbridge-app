@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ymb-icon ymb-icon--checklist" viewBox="0 0 80 80" width="80" height="80" fill="none" aria-hidden="true" focusable="false" data-version="1.0.0">
+<style>.ymb-icon{display:block;width:var(--ymb-icon-size,80px);max-width:100%;height:auto;overflow:visible;flex:none}
+.ymb-icon .ymb-icon-paper,.ymb-icon .ymb-icon-mark{fill:var(--ymb-icon-bg,#242424)}
+.ymb-icon .ymb-icon-line{fill:none;stroke:var(--ymb-icon-ink,#888884);stroke-width:var(--ymb-icon-stroke,.72);stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:3}
+.ymb-icon .ymb-icon-spokes{transform-box:view-box}
+.ymb-icon .ymb-icon-spokes--left{transform-origin:28px 35px}
+.ymb-icon .ymb-icon-spokes--right{transform-origin:52px 35px}
+</style><rect class="ymb-icon-paper" x="7" y="7" width="66" height="66"/><rect class="ymb-icon-mark" x="2" y="2" width="3" height="3"/><rect class="ymb-icon-mark" x="75" y="2" width="3" height="3"/><rect class="ymb-icon-mark" x="2" y="75" width="3" height="3"/><rect class="ymb-icon-mark" x="75" y="75" width="3" height="3"/><g class="ymb-icon-line"><path d="M20 29H23M27 29H49"/><path d="M20 40H23M27 40H49"/><path d="M20 51H23M27 51H49"/><path d="M54 40l2.5 2.5 5-5"/><path d="M54 51l2.5 2.5 5-5"/></g>
+</svg>

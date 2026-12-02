@@ -1,0 +1,35 @@
+/* Optical sizing only. The reference .item-icon keeps its original box/margins. */
+.pullupSlider .item-icon[data-ym-figure].ymf {
+  --ymf-ink: currentColor;
+  --ymf-stroke-width: 1.3px;
+}
+.pullupSlider .item-icon[data-ym-figure] > .ymf-svg {
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  transform: scale(var(--ym-card-figure-scale, .8));
+}
+.pullupSlider .item-icon[data-ym-figure="torus"] { --ym-card-figure-scale: 1; }
+.pullupSlider .item-icon[data-ym-figure="windows"] { --ym-card-figure-scale: .86; }
+.pullupSlider .item-icon[data-ym-figure="spiral"] { --ym-card-figure-scale: 1; }
+.pullupSlider .item-icon[data-ym-figure="rosette"] { --ym-card-figure-scale: .74; }
+
+/* The hero globe had extra whitespace and scale(2). Match its visible size
+   with the supplied torus still while retaining the original 64px slot. */
+.heroDefault[data-heroDefault] .heroDefault-label .label-icon
+svg.icon[data-ym-static-figure="torus"] {
+  transform: scale(1.3);
+}
+
+/* Use the same small, static hero treatment for the three player panels. */
+.heroDefault[data-heroDefault] .heroDefault-label .label-icon
+svg.icon[data-ym-static-figure="windows"] {
+  transform: scale(1.3);
+}
+
+/* The remaining detail pages use the same stills as their home cards. */
+.heroDefault[data-heroDefault] .heroDefault-label .label-icon
+svg.icon[data-ym-static-figure="spiral"],
+.heroDefault[data-heroDefault] .heroDefault-label .label-icon
+svg.icon[data-ym-static-figure="rosette"] {
+  transform: scale(1.3);
+}

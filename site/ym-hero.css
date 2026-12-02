@@ -1,0 +1,75 @@
+/* Measured against the live SHIFT5 homepage at 1440 x 900. */
+@font-face{font-family:"YM Inter";src:url('/ym-assets/fonts/inter/InterVariable.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:"YM Aux Mono Cyrillic";src:url('/ym-assets/fonts/aux-mono-cyrillic/YMAuxMonoCyrillic-Regular-v1.002.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"YM Unbounded";src:url('/ym-assets/fonts/unbounded/Unbounded-Variable.woff2') format('woff2');font-style:normal;font-weight:200 900;font-display:swap}
+.header .burger .label-open,.header .burger .label-close,#loader-content__body{font-family:"YM Aux Mono Cyrillic",monospace;font-weight:400}
+.-p,.-p5,.-slash,.default-form .form-item .form-label,.header .burger .label-open,.header .burger .label-close,#loader-content__body{font-weight:400;font-style:normal;font-synthesis:none}
+.ym-home .heroHome[data-heroHome]{--ym-copy-font:"YM Inter",Arial,sans-serif}
+.ym-home .heroHome[data-heroHome] .block-item{container-type:inline-size;min-height:65.6rem;padding:23rem 4rem 4rem;display:grid;grid-template-columns:minmax(0,48%) minmax(0,1fr);grid-template-rows:auto auto;align-content:start}
+/* Shared rows let the tagline follow both the product name and the copy. */
+.ym-home .heroHome[data-heroHome] .hero-description{--ym-copy-shift:clamp(0px,calc(6.75cqi - 45px),45px);grid-column:2;grid-row:1;align-self:start;position:relative;inset:auto;width:calc(100% - var(--ym-copy-shift));max-width:100%;margin:2rem 0 0 var(--ym-copy-shift);font-family:var(--ym-copy-font);font-weight:400;font-size:clamp(14px,calc((52cqi - var(--ym-copy-shift))/14.3),32px);line-height:1.05;letter-spacing:-.015em;font-optical-sizing:none;font-variation-settings:"opsz" 14;color:#202020}
+.ym-home .heroHome[data-heroHome] .ym-copy-line{display:block;white-space:nowrap}
+.ym-home .heroHome[data-heroHome] .hero-title{grid-column:1/-1;grid-row:1/3;display:grid;grid-template-columns:subgrid;grid-template-rows:subgrid;width:100%;min-width:0;font-family:"YM Unbounded",Arial,sans-serif;font-weight:800;font-size:8.91cqi;line-height:1.08;letter-spacing:-.035em;word-spacing:0;font-optical-sizing:none;font-variation-settings:normal;font-synthesis:none;color:#202020}
+.ym-home .heroHome[data-heroHome] .ym-title-product{grid-column:1;grid-row:1;min-width:0}
+.ym-home .heroHome[data-heroHome] .ym-title-tagline{grid-column:1/-1;grid-row:2}
+.ym-home .heroHome[data-heroHome] .ym-title-line{display:block;white-space:nowrap}
+.ym-home .heroHome[data-heroHome] .hero-video{aspect-ratio:16/9;height:auto;min-height:0;background:#202020}
+.ym-home .heroHome[data-heroHome] .hero-video video{object-fit:cover}
+.ym-home .heroHome[data-heroHome] .ym-aside-screen{display:flex;flex-direction:column;min-height:100svh;flex:none}
+.ym-home .heroHome[data-heroHome] .aside-block{display:block;flex:none;order:0;height:auto;min-height:0;width:100%;padding:25rem 4rem 4rem}
+.ym-home .heroHome[data-heroHome] .aside-label{font-family:var(--ym-copy-font);font-size:clamp(26px,2.177778vw,32px);font-weight:400;line-height:1.05;letter-spacing:-.015em;font-optical-sizing:none;font-variation-settings:"opsz" 14;color:#202020;width:100%;max-width:none}
+.ym-home .heroHome[data-heroHome] .aside-stats{display:flex;flex-direction:column;justify-content:flex-start;flex:1 0 auto;padding:4rem;color:#b9b9b9;min-height:0}
+.ym-home .heroHome[data-heroHome] .stats-title{flex-shrink:0;font-family:var(--ym-copy-font);font-size:32px;font-weight:400;line-height:1.05;letter-spacing:-.015em;font-optical-sizing:none;font-variation-settings:"opsz" 14;margin:0 0 16px;color:#b9b9b9}
+.ym-home .heroHome[data-heroHome] .stats-list{flex-shrink:0;margin:0 0 24px;padding:0;list-style:none}
+.ym-home .heroHome[data-heroHome] .stats-item{display:list-item;position:relative;margin:0;padding:0 12px 0 0;border:0;font-family:"YM Aux Mono Cyrillic",monospace;font-size:12px;font-weight:400;line-height:16px;letter-spacing:-.24px;word-spacing:0;color:#b9b9b9;text-transform:uppercase}
+.ym-home .heroHome[data-heroHome] .stats-item .dot{width:4px;height:4px;background:#b9b9b9;pointer-events:none}
+.ym-home .heroHome[data-heroHome] .stats-block{display:block;flex:none;position:relative;width:100%;margin-top:auto}
+.ym-home .heroHome[data-heroHome] .binary-side{left:-22px}
+.ym-home .heroHome[data-heroHome] .binary-item{font-family:"YM Aux Mono Cyrillic",monospace;font-size:12px;line-height:1.33;letter-spacing:-.24px}
+.ym-home .heroHome[data-heroHome] .aside-cta .cta-label{font-family:var(--ym-copy-font);font-size:2.6rem;font-weight:400;line-height:1.08;max-width:26rem;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none}
+.ym-home .heroHome[data-heroHome] .aside-cta .cta-label > [class^="word-"]{white-space:nowrap}
+.header .ym-menu-install .item-link{font-family:"YM Inter",Arial,sans-serif;letter-spacing:-.035em;font-size:clamp(24px,3.1rem,46px);line-height:1.1}
+.ym-usage-note{padding:4rem;background:#b9b9b9;color:#202020;font-family:"YM Inter",Arial,sans-serif;border-bottom:1px solid #202020}
+.ym-usage-note h2{font-size:24px;font-weight:400;line-height:1.1;margin:0 0 16px}
+.ym-usage-note p,.ym-usage-note a{font-size:16px;line-height:1.4;max-width:600px}
+.ym-usage-note p{max-width:none}
+.ym-usage-note a{display:inline-block;text-decoration:underline;text-underline-offset:4px;margin-top:12px}
+@media(max-width:1024px){
+ .ym-home .heroHome[data-heroHome] .block-item{min-height:0;padding:15rem 4rem 4rem}
+ .ym-home .heroHome[data-heroHome] .hero-description{margin-top:1rem}
+ .ym-home .heroHome[data-heroHome] .hero-title{line-height:1.08}
+ .ym-home .heroHome[data-heroHome] .hero-aside.nonsticky-aside{display:flex;flex-direction:column}
+ .ym-home .heroHome[data-heroHome] .ym-aside-screen{min-height:0;width:100%}
+ .ym-home .heroHome[data-heroHome] .aside-block{padding:4rem;width:100%;max-width:none}
+ .ym-home .heroHome[data-heroHome] .aside-label{max-width:440px;font-size:32px}
+ .ym-home .heroHome[data-heroHome] .aside-stats{padding:4rem;width:100%;max-width:none}
+ .ym-home .heroHome[data-heroHome] .stats-block{margin-top:0;max-width:300px}
+ .ym-home .heroHome[data-heroHome] .stats-list{max-width:100%}
+ .ym-home .heroHome[data-heroHome] .aside-cta{width:100%}
+}
+@media(max-width:749px){
+ .ym-home .heroHome[data-heroHome] .block-item{padding:15rem 16px 32px}
+ .ym-home .heroHome[data-heroHome] .hero-description{margin-top:4px}
+ .ym-home .heroHome[data-heroHome] .block-item{row-gap:16px}
+ .ym-home .heroHome[data-heroHome] .hero-title{line-height:1.08;letter-spacing:-.035em}
+ .ym-home .heroHome[data-heroHome] .aside-block,.ym-home .heroHome[data-heroHome] .aside-stats{padding:32px 16px}
+ .ym-home .heroHome[data-heroHome] .aside-label{max-width:440px}
+ .ym-home .heroHome[data-heroHome] .stats-title{margin-bottom:16px}
+ .ym-home .heroHome[data-heroHome] .stats-list{max-width:100%}
+ .ym-home .heroHome[data-heroHome] .graph-asset{padding-top:30px}
+ .ym-home .heroHome[data-heroHome] .aside-cta .cta-label{font-size:24px}
+ .ym-usage-note{padding:32px 16px}
+}
+@media(max-width:599px){
+ .ym-home .heroHome[data-heroHome] .hero-description{grid-column:1/-1;grid-row:3;width:100%;margin:0;font-size:clamp(18px,6.98cqi,28px)}
+}
+
+.ym-home .heroHome[data-heroHome] .ym-score-definitions{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.ym-home .heroHome[data-heroHome] .asset-binary.ym-score{display:block;position:relative;width:100%;height:183.578125px;min-height:183.578125px;max-height:183.578125px;gap:0;overflow:visible}
+.ym-home .heroHome[data-heroHome] .ym-score-sheet{display:block;width:100%;height:183.578125px;overflow:visible;fill:#b9b9b9}
+.ym-home .heroHome[data-heroHome] .ym-score-lines{fill:none;stroke:#686868;stroke-width:.48;vector-effect:non-scaling-stroke}
+.ym-home .heroHome[data-heroHome] .ym-score-clefs{fill:#a0a0a0}
+.ym-home .heroHome[data-heroHome] .ym-score-stem{fill:none;stroke:currentColor;stroke-width:.65;stroke-linecap:butt}
+.ym-home .heroHome[data-heroHome] .ym-score-phrase{fill:#b9b9b9;color:#b9b9b9;will-change:opacity,transform}
+.ym-home .heroHome[data-heroHome] .binary-side{width:8px;height:183.578125px;overflow:hidden}
+@media(max-width: -1px){.ym-home .heroHome[data-heroHome] .ym-score-phrase{will-change:auto}}

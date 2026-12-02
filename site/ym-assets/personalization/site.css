@@ -1,0 +1,46 @@
+/* The supplied square SVGs share the existing icon viewport. A still remains
+   available until its SMIL timeline has been initialized and paused. */
+.pullupSlider[data-ym-personalization-cards] .item-icon[data-ym-personalization-figure] {
+  --ym-personalization-ink: #b9b9b9;
+  --ym-personalization-surface: #202020;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+
+.pullupSlider[data-ym-personalization-cards] .item-icon[data-ym-personalization-figure] > svg {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  color: var(--ym-personalization-ink);
+  stroke: none;
+  pointer-events: none;
+}
+
+.pullupSlider[data-ym-personalization-cards][data-bg="grey"] .item-icon[data-ym-personalization-figure] {
+  --ym-personalization-ink: #202020;
+  --ym-personalization-surface: #b9b9b9;
+}
+
+.pullupSlider[data-ym-personalization-cards][data-bg="orange"] .item-icon[data-ym-personalization-figure],
+.pullupSlider[data-ym-personalization-cards] .pullupSlider-item:hover .item-icon[data-ym-personalization-figure] {
+  --ym-personalization-ink: #202020;
+  --ym-personalization-surface: #ff5841;
+}
+
+:where(.pullupSlider[data-ym-personalization-cards] .item-icon[data-ym-personalization-figure]) > svg[data-ym-personalization-animation] {
+  visibility: hidden;
+}
+
+:where(.pullupSlider[data-ym-personalization-cards] .item-icon[data-ym-personalization-figure][data-ym-personalization-ready="true"]) > svg[data-ym-personalization-animation] {
+  visibility: visible;
+}
+
+:where(.pullupSlider[data-ym-personalization-cards] .item-icon[data-ym-personalization-figure][data-ym-personalization-ready="true"]) > svg[data-ym-personalization-static] {
+  visibility: hidden;
+}

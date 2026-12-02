@@ -1,0 +1,28 @@
+/* Keep the existing icon slots, card layout and responsive breakpoints. */
+.pullupSlider[data-ym-retro-cards] .item-icon[data-ym-retro-slot] {
+  --ym-illustration-color: currentColor;
+  --ym-illustration-surface: #202020;
+}
+.pullupSlider[data-ym-retro-cards][data-bg="grey"] .item-icon[data-ym-retro-slot] {
+  --ym-illustration-surface: #b9b9b9;
+}
+.pullupSlider[data-ym-retro-cards][data-bg="orange"] .item-icon[data-ym-retro-slot],
+.pullupSlider[data-ym-retro-cards] .pullupSlider-item:hover .item-icon[data-ym-retro-slot] {
+  --ym-illustration-surface: #ff5841;
+}
+.pullupSlider[data-ym-retro-cards] .item-icon > svg[data-ym-retro] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  color: var(--ym-illustration-color);
+  stroke: none;
+  pointer-events: none;
+}
+/* The slider removes inline styles from clones. Keep the mask equivalent. */
+.pullupSlider[data-ym-retro-cards] svg[data-ym-retro] mask {
+  mask-type: luminance;
+}
+.pullupSlider[data-ym-retro-cards] svg[data-ym-retro="controls"] [data-part="volume-grip"] rect {
+  transition: fill .2s ease-in-out;
+}

@@ -1,0 +1,11 @@
+/* Shared by every route: the header persists across Taxi navigation. */
+.header .ym-logo{width:320px;height:auto;overflow:visible}
+.header.isBlack .ym-logo{fill:#fff}
+@media(min-width:750px){
+ .header .desktop-menu .burger .label-close{right:7px}
+ .header .burger .burger-lines{transition:translate .5s}
+ .header .burger.active .burger-lines{translate:-8px 0}
+}
+@media(max-width:749px){
+ .header .ym-logo{width:min(260px,66vw);height:auto}
+}

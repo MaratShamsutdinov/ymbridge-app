@@ -1,0 +1,18 @@
+/* Retain the original 16:9 media sizing and fit the entire supplied artwork
+   inside it, including at narrow two-column widths. No image filters. */
+.detection[data-ym-playback] .detection-block,
+.detection[data-ym-player-modes] .detection-block {
+  background-color: #202020;
+}
+.detection[data-ym-playback] .detection-image,
+.detection[data-ym-player-modes] .detection-image {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  object-position: center top;
+}
+.detection[data-ym-playback] .ym-playback-badge {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

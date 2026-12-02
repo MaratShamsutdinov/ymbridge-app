@@ -1,0 +1,19 @@
+/* Optional responsive sizing for the inline YM Bridge illustrations.
+   All animation is owned by ym-retro.js; the SVG remains complete without JS. */
+svg[data-ym-retro] {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Keep host-page transitions from interpolating deterministic SVG keyframes. */
+svg[data-ym-retro] [data-part] {
+  transition: none;
+}
+
+@media (max-width: -1px) {
+  svg[data-ym-retro] [data-part] {
+    animation: none !important;
+    transition: none !important;
+  }
+}

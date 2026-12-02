@@ -1,0 +1,29 @@
+/* Scoped to these illustrations; does not change the page or its cards. */
+.ym-player-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+svg.ym-player-art[data-ym-theme="dark"] {
+  --ym-ink: #bdbdb8;
+  --ym-surface: #252525;
+}
+
+svg.ym-player-art[data-ym-theme="coral"] {
+  --ym-ink: #252525;
+  --ym-surface: #ff5b46;
+}
+
+svg.ym-player-art[data-ym-paused="true"],
+svg.ym-player-art[data-ym-paused="true"] * {
+  animation-play-state: paused !important;
+}
+
+/* Every SVG also contains its own reduced-motion treatment for <img> use. */
+@media (max-width: -1px) {
+  svg.ym-player-art:not([data-ym-motion="animate"]),
+  svg.ym-player-art:not([data-ym-motion="animate"]) * {
+    animation: none !important;
+  }
+}
