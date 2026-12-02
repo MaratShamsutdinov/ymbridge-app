@@ -1,0 +1,265 @@
+"""Generate stable, crawlable language URLs from the approved Russian page templates."""
+from functools import partial
+from html import escape
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+import shutil
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+import xml.etree.ElementTree as ET
+
+HERE = Path(__file__).parent
+ORIGIN = "https://ymbridge.app"
+LOCALES = json.loads((HERE / "locales.json").read_text(encoding="utf-8"))
+OG_LOCALES = dict(zip(
+    ("de", "en", "es", "fr", "he", "ja", "ko", "pl", "pt-BR", "ro", "ru", "tr", "uk", "zh-CN", "zh-TW"),
+    ("de_DE", "en_US", "es_ES", "fr_FR", "he_IL", "ja_JP", "ko_KR", "pl_PL", "pt_BR", "ro_RO", "ru_RU", "tr_TR", "uk_UA", "zh_CN", "zh_TW"),
+))
+CYRILLIC = re.compile(r"[А-Яа-яЁё]")
+ATTRIBUTE = re.compile(r"""(\s+)([^\s=/>]+)(\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s>]+))""")
+TEXT_ATTRIBUTES = {"alt", "title", "aria-label", "placeholder"}
+SITEMAP = "http://www.sitemaps.org/schemas/sitemap/0.9"
+XHTML = "http://www.w3.org/1999/xhtml"
+STORE_URL = "https://chromewebstore.google.com/detail/cjemkikpabifhldcdkopinpejahljcin"
+
+
+def localized(route, locale):
+    return ("" if locale == "en" else "/" + locale) + route
+
+
+def store_link(url, locale):
+    dest = urlsplit(url)
+    params = dict(parse_qsl(dest.query, keep_blank_values=True))
+    params["hl"] = locale
+    content = params.get("utm_content", "")
+    if content.startswith("ru_"):
+        params["utm_content"] = locale + content[2:]
+    return dest._replace(query=urlencode(params)).geturl()
+
+
+def translate(value, locale, catalogs):
+    if locale == "ru":
+        return value
+    key = " ".join(value.split())
+    if not key or (not CYRILLIC.search(key) and key not in catalogs[locale]):
+        return value
+    try:
+        text = catalogs[locale][key]
+    except KeyError:
+        raise ValueError(f"{locale}: missing translation for {key!r}") from None
+    if not text.strip():
+        raise ValueError(f"{locale}: empty translation for {key!r}")
+    return value[:len(value) - len(value.lstrip())] + text + value[len(value.rstrip()):]
+
+
+def switcher(locale, error_page=False):
+    info = LOCALES[locale]
+    options = ['<option value="auto">' + escape(info["auto"]) + '</option>']
+    for code, item in LOCALES.items():
+        selected = ' selected' if code == locale else ''
+        options.append(f'<option lang="{code}" dir="auto" value="{code}"{selected}>{escape(item["name"])}</option>')
+    css = "ym-language-picker ym-language-error" if error_page else "ym-language-picker"
+    return (f'<label class="{css}"><span aria-hidden="true">{locale.upper()}</span>'
+            f'<select data-ym-language aria-label="{escape(info["label"], quote=True)}">'
+            + "".join(options) + "</select></label>")
+
+
+def read_catalogs():
+    catalogs = {}
+    for locale in LOCALES:
+        if locale == "ru":
+            continue
+        merged = {}
+        for group in ("help", "marketing", "dynamic"):
+            table = HERE / group / (locale + ".json")
+            if group == "dynamic" and not table.exists():
+                continue
+            merged.update(json.loads(table.read_text(encoding="utf-8")))
+        catalogs[locale] = merged
+    return catalogs
+
+
+def links(route):
+    return [("x-default", ORIGIN + route)] + [
+        (code, ORIGIN + localized(route, code)) for code in LOCALES
+    ]
+
+
+def head_links(route, locale):
+    tags = [
+        '<link rel="stylesheet" href="/ym-lang/ui.css">',
+        '<script defer src="/ym-lang/ui.js"></script>',
+        f'<meta name="ym-page" content="{route}">',
+        f'<meta property="og:locale" content="{OG_LOCALES[locale]}">',
+    ]
+    if route != "/404/":
+        url = ORIGIN + localized(route, locale)
+        tags.extend([f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">'])
+        tags += [f'<link rel="alternate" hreflang="{code}" href="{url}">' for code, url in links(route)]
+    return "".join(tags)
+
+
+class Page(HTMLParser):
+    """Keep authored SVG, inline scripts and component markup byte-for-byte where possible."""
+
+    def __init__(self, source, route, routes, redirects, catalogs):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.raw = False
+        self.product_heading = False
+        self.hero_copy = None
+        self.route = route
+        self.routes = routes
+        self.redirects = redirects
+        self.catalogs = catalogs
+        self.has_switcher = False
+        self.feed(source)
+        self.close()
+
+    def internal_target(self, value):
+        if not value.startswith(("/", ORIGIN + "/")) or value.startswith("//"):
+            return None
+        parsed = urlsplit(value)
+        target = self.redirects.get(parsed.path, parsed.path)
+        if target not in self.routes:
+            return None
+        return lambda locale: urlunsplit(("", "", localized(target, locale), parsed.query, parsed.fragment))
+
+    def start(self, tag, attrs):
+        original = self.get_starttag_text()
+        attrs = dict(attrs)
+        if tag == "html":
+            self.parts.append(lambda locale: f'<html lang="{locale}" dir="{"rtl" if locale == "he" else "ltr"}">')
+            return
+        if tag == "meta" and attrs.get("property") in {"og:url", "og:locale", "og:locale:alternate"}:
+            return
+        if tag == "link" and (attrs.get("rel") == "canonical" or "hreflang" in attrs):
+            return
+        if tag == "button" and "burger" in (attrs.get("class") or "").split():
+            self.parts.append(switcher)
+            self.has_switcher = True
+        if tag == "span" and "ym-title-product" in (attrs.get("class") or "").split():
+            self.product_heading = True
+        if tag in {"script", "style"}:
+            self.raw = True
+        edits = {}
+        for name, value in attrs.items():
+            if not value:
+                continue
+            if (name in TEXT_ATTRIBUTES or (tag == "meta" and name == "content")) and CYRILLIC.search(value):
+                edits[name] = lambda locale, text=value: translate(text, locale, self.catalogs)
+            elif tag == "a" and name == "href":
+                if value.partition("?")[0] == STORE_URL:
+                    edits[name] = partial(store_link, value)
+                else:
+                    destination = self.internal_target(value)
+                    if destination:
+                        edits[name] = destination
+        if not edits:
+            self.parts.append(original)
+            return
+        pos = 0
+        for match in ATTRIBUTE.finditer(original):
+            key = match[2].lower()
+            if key not in edits:
+                continue
+            self.parts.append(original[pos:match.start()] + match[1] + match[2] + '="')
+            self.parts.append(lambda locale, change=edits[key]: escape(change(locale), quote=True))
+            self.parts.append('"')
+            pos = match.end()
+        self.parts.append(original[pos:])
+        if tag == "p" and "hero-description" in (attrs.get("class") or "").split() and self.route == "/":
+            self.hero_copy = (len(self.parts), attrs["aria-label"])
+
+    handle_starttag = start
+    handle_startendtag = start
+
+    def handle_endtag(self, tag):
+        if tag == "p" and self.hero_copy:
+            start, sentence = self.hero_copy
+            russian = "".join(part("ru") if callable(part) else part for part in self.parts[start:])
+            del self.parts[start:]
+            def description(locale):
+                if locale == "ru":
+                    return russian
+                copy = escape(translate(sentence, locale, self.catalogs), quote=False)
+                return f'<span class="ym-copy-line" data-split="lines">{copy}</span>'
+            self.parts.append(description)
+            self.hero_copy = None
+        if tag == "h1":
+            self.product_heading = False
+        if tag in {"script", "style"}:
+            self.raw = False
+        if tag == "head":
+            self.parts.append(partial(head_links, self.route))
+        if tag == "header" and not self.has_switcher and self.route == "/404/":
+            self.parts.append(partial(switcher, error_page=True))
+            self.has_switcher = True
+        # HTMLParser lowercases closing SVG names. Recover the exact spelling from the input.
+        line, column = self.getpos()
+        start = self.line_offsets[line - 1] + column
+        self.parts.append(self.source[start:self.source.index(">", start) + 1])
+
+    def feed(self, data):
+        self.source = data
+        self.line_offsets = [0] + [m.end() for m in re.finditer("\n", data)]
+        super().feed(data)
+
+    def handle_data(self, data):
+        if self.raw:
+            self.parts.append(data)
+        elif self.product_heading and data.strip() in {"Яндекс", "Музыка"}:
+            brand = {"Яндекс": "Yandex", "Музыка": "Music"}[data.strip()]
+            self.parts.append(lambda locale: data if locale == "ru" else brand)
+        elif CYRILLIC.search(data) or " ".join(data.split()) in self.catalogs["en"]:
+            self.parts.append(lambda locale: escape(translate(data, locale, self.catalogs), quote=False))
+        else:
+            self.parts.append(escape(data, quote=False))
+
+    def handle_decl(self, decl):
+        self.parts.append("<!" + decl + ">")
+
+    def handle_comment(self, data):
+        self.parts.append("<!--" + data + "-->")
+
+    def render(self, locale):
+        return "".join(part(locale) if callable(part) else part for part in self.parts)
+
+
+def make_sitemap(site, routes):
+    ET.register_namespace("", SITEMAP)
+    ET.register_namespace("xhtml", XHTML)
+    tree = ET.Element(f"{{{SITEMAP}}}urlset")
+    for route in routes:
+        for locale in LOCALES:
+            entry = ET.SubElement(tree, f"{{{SITEMAP}}}url")
+            ET.SubElement(entry, f"{{{SITEMAP}}}loc").text = ORIGIN + localized(route, locale)
+            for code, url in links(route):
+                ET.SubElement(entry, f"{{{XHTML}}}link", rel="alternate", hreflang=code, href=url)
+    ET.ElementTree(tree).write(site / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+
+
+def generate(site, redirects):
+    routes = [urlsplit(node.text).path for node in ET.parse(site / "sitemap.xml").iter(f"{{{SITEMAP}}}loc")]
+    all_routes = set(routes) | {"/404/"}
+    catalogs = read_catalogs()
+    public_assets = site / "ym-lang"
+    public_assets.mkdir(exist_ok=True)
+    for ext in ("css", "js"):
+        shutil.copyfile(HERE / f"language.{ext}", public_assets / f"ui.{ext}")
+    for route in [*routes, "/404/"]:
+        relative = route.lstrip("/") + "index.html"
+        source = (site / relative).read_text(encoding="utf-8")
+        if route == "/404/":
+            # The error template has a main area and a home link, but no menu or footer.
+            source = re.sub(r'<a class="skip-link" href="#(?:menu|footer)">[^<]*</a>', "", source)
+        template = Page(source, route, all_routes, redirects, catalogs)
+        for locale in LOCALES:
+            path = site / ("" if locale == "en" else locale) / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(template.render(locale), encoding="utf-8")
+    shutil.copyfile(site / "404/index.html", site / "404.html")
+    make_sitemap(site, routes)
+    from .site_runtime import install_runtime
+    install_runtime(site, catalogs)

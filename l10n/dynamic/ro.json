@@ -1,0 +1,11 @@
+{
+  "Управление и скины": "Comenzi și teme grafice",
+  "Ставьте музыку на паузу, переключайте треки и меняйте громкость. Выбирайте удобный вид панели или мини-плеера и меняйте их скины в настройках оформления.": "Pune muzica pe pauză, schimbă piesa și reglează volumul. Alege modul de afișare pentru panoul lateral sau pentru mini-player și schimbă-i tema grafică în setările de aspect.",
+  "Текущий трек": "Piesa curentă",
+  "Обложка, название, исполнитель и альбом из открытой музыкальной вкладки — когда источник передаёт эти сведения.": "Coperta, titlul, artistul și albumul din fila de muzică deschisă, dacă sursa oferă aceste informații.",
+  "Сведения о текущей станции и распознанной композиции из вкладки Яндекс Радио. Доступные команды зависят от источника.": "Din fila Yandex Radio sunt preluate postul curent și piesa identificată. Comenzile disponibile depind de sursă.",
+  "Сохраняйте прослушивания в подключённом аккаунте Last.fm. Проверяйте неотправленные записи, повторяйте отправку и удаляйте ненужные.": "Salvează istoricul audițiilor în contul Last.fm conectat. Verifică scrobble-urile netrimise, încearcă să le trimiți din nou sau șterge înregistrările de care nu mai ai nevoie.",
+  "Экспорт для OBS": "Export pentru OBS",
+  "Сведения о текущем треке и обложка сохраняются в файлы в выбранной папке. Подключите их к сцене OBS, чтобы показать, что сейчас играет.": "Informațiile despre piesa curentă și coperta sunt salvate ca fișiere în dosarul ales. Adaugă-le într-o scenă OBS pentru a afișa ce se redă.",
+  "Закрыть меню": "Închide meniul"
+}

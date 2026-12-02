@@ -1,0 +1,11 @@
+{
+  "Управление и скины": "Denetimler ve görünümler",
+  "Ставьте музыку на паузу, переключайте треки и меняйте громкость. Выбирайте удобный вид панели или мини-плеера и меняйте их скины в настройках оформления.": "Müziği duraklatın, parçalar arasında geçiş yapın ve sesi ayarlayın. Yan panel veya mini oynatıcı için bir düzen seçin ve görünüm ayarlarından kaplamasını değiştirin.",
+  "Текущий трек": "Çalan parça",
+  "Обложка, название, исполнитель и альбом из открытой музыкальной вкладки — когда источник передаёт эти сведения.": "Kaynak sağladığında açık müzik sekmesinden alınan kapak görseli, parça adı, sanatçı ve albüm bilgileri.",
+  "Сведения о текущей станции и распознанной композиции из вкладки Яндекс Радио. Доступные команды зависят от источника.": "Yandex Radio sekmesi, dinlediğiniz istasyon ve tanınan parça hakkında bilgi sağlar. Kullanabileceğiniz denetimler kaynağa göre değişir.",
+  "Сохраняйте прослушивания в подключённом аккаунте Last.fm. Проверяйте неотправленные записи, повторяйте отправку и удаляйте ненужные.": "Dinleme geçmişinizi bağlı Last.fm hesabınıza kaydedin. Gönderilmemiş skropları gözden geçirin, yeniden gönderin veya gereksiz kayıtları silin.",
+  "Экспорт для OBS": "OBS için dışa aktar",
+  "Сведения о текущем треке и обложка сохраняются в файлы в выбранной папке. Подключите их к сцене OBS, чтобы показать, что сейчас играет.": "Çalan parçanın bilgileri ve kapak görseli seçtiğiniz klasöre dosya olarak kaydedilir. Çalan parçayı göstermek için bu dosyaları bir OBS sahnesine ekleyin.",
+  "Закрыть меню": "Menüyü kapat"
+}

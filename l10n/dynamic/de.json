@@ -1,0 +1,11 @@
+{
+  "Управление и скины": "Steuerung und Skins",
+  "Ставьте музыку на паузу, переключайте треки и меняйте громкость. Выбирайте удобный вид панели или мини-плеера и меняйте их скины в настройках оформления.": "Pausiere die Wiedergabe, wechsle den Titel und passe die Lautstärke an. Wähle eine Ansicht für die Seitenleiste oder den Mini-Player und ändere ihren Skin in den Darstellungseinstellungen.",
+  "Текущий трек": "Aktueller Titel",
+  "Обложка, название, исполнитель и альбом из открытой музыкальной вкладки — когда источник передаёт эти сведения.": "Cover, Titel, Interpret und Album aus dem geöffneten Musik-Tab, sofern die Quelle diese Angaben liefert.",
+  "Сведения о текущей станции и распознанной композиции из вкладки Яндекс Радио. Доступные команды зависят от источника.": "Der Yandex-Radio-Tab liefert den aktuellen Sender und den erkannten Titel. Welche Bedienelemente verfügbar sind, hängt von der Quelle ab.",
+  "Сохраняйте прослушивания в подключённом аккаунте Last.fm. Проверяйте неотправленные записи, повторяйте отправку и удаляйте ненужные.": "Speichere deine gehörten Titel im verbundenen Last.fm-Konto. Prüfe ausstehende Scrobbles, sende sie erneut oder entferne nicht benötigte Einträge.",
+  "Экспорт для OBS": "Export für OBS",
+  "Сведения о текущем треке и обложка сохраняются в файлы в выбранной папке. Подключите их к сцене OBS, чтобы показать, что сейчас играет.": "Titeldaten und Cover werden als Dateien im gewählten Ordner gespeichert. Füge sie einer OBS-Szene hinzu, um zu zeigen, was gerade läuft.",
+  "Закрыть меню": "Menü schließen"
+}

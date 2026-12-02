@@ -1,0 +1,77 @@
+{
+  "de": {
+    "name": "Deutsch",
+    "label": "Sprache",
+    "auto": "Automatisch (Browser)"
+  },
+  "en": {
+    "name": "English",
+    "label": "Language",
+    "auto": "Auto (browser)"
+  },
+  "es": {
+    "name": "Español",
+    "label": "Idioma",
+    "auto": "Automático (navegador)"
+  },
+  "fr": {
+    "name": "Français",
+    "label": "Langue",
+    "auto": "Automatique (navigateur)"
+  },
+  "he": {
+    "name": "עברית",
+    "label": "שפה",
+    "auto": "אוטומטי (שפת הדפדפן)"
+  },
+  "ja": {
+    "name": "日本語",
+    "label": "言語",
+    "auto": "自動（ブラウザ）"
+  },
+  "ko": {
+    "name": "한국어",
+    "label": "언어",
+    "auto": "자동(브라우저)"
+  },
+  "pl": {
+    "name": "Polski",
+    "label": "Język",
+    "auto": "Automatycznie (przeglądarka)"
+  },
+  "pt-BR": {
+    "name": "Português (Brasil)",
+    "label": "Idioma",
+    "auto": "Automático (navegador)"
+  },
+  "ro": {
+    "name": "Română",
+    "label": "Limbă",
+    "auto": "Automat (browser)"
+  },
+  "ru": {
+    "name": "Русский",
+    "label": "Язык",
+    "auto": "Авто (язык браузера)"
+  },
+  "tr": {
+    "name": "Türkçe",
+    "label": "Dil",
+    "auto": "Otomatik (tarayıcı)"
+  },
+  "uk": {
+    "name": "Українська",
+    "label": "Мова",
+    "auto": "Автоматично (браузер)"
+  },
+  "zh-CN": {
+    "name": "简体中文",
+    "label": "语言",
+    "auto": "自动（浏览器）"
+  },
+  "zh-TW": {
+    "name": "繁體中文",
+    "label": "語言",
+    "auto": "自動（瀏覽器）"
+  }
+}
