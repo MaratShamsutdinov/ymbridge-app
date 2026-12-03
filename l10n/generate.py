@@ -2,6 +2,7 @@
 from functools import partial
 from html import escape
 from html.parser import HTMLParser
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -12,6 +13,7 @@ import xml.etree.ElementTree as ET
 HERE = Path(__file__).parent
 ORIGIN = "https://ymbridge.app"
 LOCALES = json.loads((HERE / "locales.json").read_text(encoding="utf-8"))
+LANGUAGE_SCRIPT_VERSION = hashlib.sha256((HERE / "language.js").read_bytes()).hexdigest()[:12]
 OG_LOCALES = dict(zip(
     ("de", "en", "es", "fr", "he", "ja", "ko", "pl", "pt-BR", "ro", "ru", "tr", "uk", "zh-CN", "zh-TW"),
     ("de_DE", "en_US", "es_ES", "fr_FR", "he_IL", "ja_JP", "ko_KR", "pl_PL", "pt_BR", "ro_RO", "ru_RU", "tr_TR", "uk_UA", "zh_CN", "zh_TW"),
@@ -89,8 +91,6 @@ def links(route):
 def head_links(route, locale):
     tags = [
         '<link rel="stylesheet" href="/ym-lang/ui.css">',
-        '<script defer src="/ym-lang/ui.js"></script>',
-        f'<meta name="ym-page" content="{route}">',
         f'<meta property="og:locale" content="{OG_LOCALES[locale]}">',
     ]
     if route != "/404/":
@@ -131,6 +131,12 @@ class Page(HTMLParser):
         attrs = dict(attrs)
         if tag == "html":
             self.parts.append(lambda locale: f'<html lang="{locale}" dir="{"rtl" if locale == "he" else "ltr"}">')
+            return
+        if tag == "meta" and "charset" in attrs:
+            self.parts.append(original)
+            self.parts.append(f'<meta name="ym-page" content="{self.route}">')
+            self.parts.append(f'<script src="/ym-lang/ui.js?v={LANGUAGE_SCRIPT_VERSION}" '
+                              f'data-locales="{" ".join(LOCALES)}"></script>')
             return
         if tag == "meta" and attrs.get("property") in {"og:url", "og:locale", "og:locale:alternate"}:
             return
