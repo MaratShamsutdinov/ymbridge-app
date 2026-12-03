@@ -29,11 +29,6 @@
 .ym-home .heroHome[data-heroHome] .aside-cta .cta-label{font-family:var(--ym-copy-font);font-size:2.6rem;font-weight:400;line-height:1.08;max-width:26rem;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none}
 .ym-home .heroHome[data-heroHome] .aside-cta .cta-label > [class^="word-"]{white-space:nowrap}
 .header .ym-menu-install .item-link{font-family:"YM Inter",Arial,sans-serif;letter-spacing:-.035em;font-size:clamp(24px,3.1rem,46px);line-height:1.1}
-.ym-usage-note{padding:4rem;background:#b9b9b9;color:#202020;font-family:"YM Inter",Arial,sans-serif;border-bottom:1px solid #202020}
-.ym-usage-note h2{font-size:24px;font-weight:400;line-height:1.1;margin:0 0 16px}
-.ym-usage-note p,.ym-usage-note a{font-size:16px;line-height:1.4;max-width:600px}
-.ym-usage-note p{max-width:none}
-.ym-usage-note a{display:inline-block;text-decoration:underline;text-underline-offset:4px;margin-top:12px}
 @media(max-width:1024px){
  .ym-home .heroHome[data-heroHome] .block-item{min-height:0;padding:15rem 4rem 4rem}
  .ym-home .heroHome[data-heroHome] .hero-description{margin-top:1rem}
@@ -58,7 +53,6 @@
  .ym-home .heroHome[data-heroHome] .stats-list{max-width:100%}
  .ym-home .heroHome[data-heroHome] .graph-asset{padding-top:30px}
  .ym-home .heroHome[data-heroHome] .aside-cta .cta-label{font-size:24px}
- .ym-usage-note{padding:32px 16px}
 }
 @media(max-width:599px){
  .ym-home .heroHome[data-heroHome] .hero-description{grid-column:1/-1;grid-row:3;width:100%;margin:0;font-size:clamp(18px,6.98cqi,28px)}
