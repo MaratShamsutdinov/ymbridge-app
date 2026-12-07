@@ -1,0 +1,122 @@
+{
+  "de": {
+    "title": "Website-Analyse",
+    "message": "Dürfen wir optionale Cookies von {provider} verwenden, um Seitenaufrufe, Zugriffsquellen und Klicks auf die Installationsschaltfläche zu messen?",
+    "allow": "Erlauben",
+    "decline": "Ablehnen",
+    "settings": "Analyse-Einstellungen",
+    "disclosure": "Die Website-Analyse mit {provider} beginnt erst mit Ihrer Einwilligung. Sie erfasst weder die Nutzung der Erweiterung noch Ihren Hörverlauf. Sie können Ihre Einwilligung jederzeit in den Analyse-Einstellungen widerrufen."
+  },
+  "en": {
+    "title": "Site analytics",
+    "message": "May we use optional cookies from {provider} to measure page visits, traffic sources, and clicks on the install button?",
+    "allow": "Allow",
+    "decline": "Decline",
+    "settings": "Analytics settings",
+    "disclosure": "We use {provider} for site analytics only with your consent. These statistics exclude extension activity and listening history. You can withdraw your consent at any time in Analytics settings."
+  },
+  "es": {
+    "title": "Analítica del sitio",
+    "message": "¿Nos permites usar cookies opcionales de {provider} para medir las visitas a las páginas, las fuentes de tráfico y los clics en el botón de instalación?",
+    "allow": "Permitir",
+    "decline": "Rechazar",
+    "settings": "Ajustes de analítica",
+    "disclosure": "Usamos {provider} para la analítica del sitio solo si das tu consentimiento. Estas estadísticas excluyen el uso de la extensión y tu historial de escucha. Puedes retirar tu consentimiento en cualquier momento en los ajustes de analítica."
+  },
+  "fr": {
+    "title": "Mesure d’audience",
+    "message": "Acceptez-vous les cookies facultatifs de {provider} pour mesurer les visites des pages, leur provenance et les clics sur le bouton d’installation ?",
+    "allow": "Accepter",
+    "decline": "Refuser",
+    "settings": "Réglages de mesure d’audience",
+    "disclosure": "Avec votre accord, nous utilisons {provider} pour mesurer l’audience du site. Ces statistiques excluent l’utilisation de l’extension et votre historique d’écoute. Vous pouvez retirer votre consentement à tout moment dans les réglages de mesure d’audience."
+  },
+  "he": {
+    "title": "נתוני השימוש באתר",
+    "message": "האם לאפשר שימוש בעוגיות אופציונליות של {provider} כדי למדוד ביקורים בדפים, מקורות תנועה ולחיצות על כפתור ההתקנה?",
+    "allow": "אישור",
+    "decline": "סירוב",
+    "settings": "הגדרות מדידת השימוש",
+    "disclosure": "רק בהסכמתך נשתמש בשירות {provider} למדידת השימוש באתר. המדידה אינה כוללת את השימוש בתוסף או את היסטוריית ההאזנה שלך. אפשר לבטל את ההסכמה בכל עת בהגדרות מדידת השימוש."
+  },
+  "ja": {
+    "title": "サイトのアクセス解析",
+    "message": "ページ閲覧数、アクセス元、インストールボタンのクリック数を計測するため、{provider} の任意の解析用 Cookie を使用してもよろしいですか？",
+    "allow": "許可する",
+    "decline": "許可しない",
+    "settings": "アクセス解析の設定",
+    "disclosure": "同意いただいた場合にのみ、{provider} を利用してサイトのアクセスを解析します。拡張機能の利用状況や音楽の再生履歴は集計の対象外です。同意は「アクセス解析の設定」からいつでも取り消せます。"
+  },
+  "ko": {
+    "title": "사이트 이용 통계",
+    "message": "{provider}의 선택적 쿠키를 사용해 페이지 방문 수, 사이트 유입 경로, 설치 버튼 클릭 수를 집계해도 될까요?",
+    "allow": "허용",
+    "decline": "거부",
+    "settings": "이용 통계 설정",
+    "disclosure": "동의한 경우에만 {provider} 서비스를 통해 사이트 이용 통계를 수집합니다. 확장 프로그램 이용 내역과 음악 재생 기록은 집계 대상에서 제외됩니다. ‘이용 통계 설정’에서 언제든지 동의를 철회할 수 있습니다."
+  },
+  "pl": {
+    "title": "Statystyki witryny",
+    "message": "Czy możemy używać opcjonalnych plików cookie usługi {provider} do pomiaru odwiedzin stron, źródeł ruchu i kliknięć przycisku instalacji?",
+    "allow": "Zezwól",
+    "decline": "Odmów",
+    "settings": "Ustawienia statystyk",
+    "disclosure": "Korzystamy z usługi {provider} do zbierania statystyk witryny tylko za Twoją zgodą. Statystyki te nie obejmują korzystania z rozszerzenia ani historii słuchania. Zgodę możesz wycofać w każdej chwili w ustawieniach statystyk."
+  },
+  "pt-BR": {
+    "title": "Estatísticas do site",
+    "message": "Podemos usar cookies opcionais do serviço {provider} para medir as visitas às páginas, as fontes de tráfego e os cliques no botão de instalação?",
+    "allow": "Permitir",
+    "decline": "Recusar",
+    "settings": "Configurações de estatísticas",
+    "disclosure": "Só usamos o serviço {provider} para medir o uso do site com o seu consentimento. Essas estatísticas não incluem o uso da extensão nem o histórico de músicas ouvidas. Você pode retirar seu consentimento a qualquer momento nas configurações de estatísticas."
+  },
+  "ro": {
+    "title": "Statisticile site-ului",
+    "message": "Ne permiți să folosim cookie-uri opționale de la {provider} pentru a măsura vizitele pe pagini, sursele de trafic și clicurile pe butonul de instalare?",
+    "allow": "Permite",
+    "decline": "Refuză",
+    "settings": "Setări pentru statistici",
+    "disclosure": "Folosim serviciul {provider} pentru statisticile site-ului doar cu acordul tău. Aceste statistici nu includ utilizarea extensiei sau istoricul de ascultare. Îți poți retrage acordul oricând din setările pentru statistici."
+  },
+  "ru": {
+    "title": "Статистика сайта",
+    "message": "Разрешить аналитику с необязательными файлами cookie сервиса {provider}? Мы будем учитывать просмотры страниц, источники переходов и нажатия на кнопку установки.",
+    "allow": "Разрешить",
+    "decline": "Отказаться",
+    "settings": "Настройки аналитики",
+    "disclosure": "С вашего согласия мы используем сервис {provider} для статистики сайта. Активность в расширении и история прослушиваний в эту статистику не входят. Отозвать согласие можно в любой момент в настройках аналитики."
+  },
+  "tr": {
+    "title": "Site istatistikleri",
+    "message": "Sayfa ziyaretlerini, trafik kaynaklarını ve yükleme düğmesine yapılan tıklamaları ölçmek için {provider} hizmetinin isteğe bağlı çerezlerini kullanmamıza izin verir misiniz?",
+    "allow": "İzin ver",
+    "decline": "Reddet",
+    "settings": "İstatistik ayarları",
+    "disclosure": "Site istatistiklerini toplamak için {provider} hizmetini yalnızca onayınızla kullanırız. Bu istatistikler eklenti kullanımınızı veya dinleme geçmişinizi kapsamaz. İstatistik ayarlarından onayınızı istediğiniz zaman geri çekebilirsiniz."
+  },
+  "uk": {
+    "title": "Статистика сайту",
+    "message": "Дозволити використання необов’язкових файлів cookie сервісу {provider} для обліку переглядів сторінок, джерел переходів і натискань на кнопку встановлення?",
+    "allow": "Дозволити",
+    "decline": "Відмовитися",
+    "settings": "Налаштування аналітики",
+    "disclosure": "За вашою згодою ми використовуємо сервіс {provider} для статистики сайту. Відомості про використання розширення та історія прослуховувань до цієї статистики не входять. Відкликати згоду можна будь-коли в налаштуваннях аналітики."
+  },
+  "zh-CN": {
+    "title": "网站访问统计",
+    "message": "是否允许使用 {provider} 的可选 Cookie 来统计页面访问量、访问来源和安装按钮的点击次数？",
+    "allow": "允许",
+    "decline": "拒绝",
+    "settings": "统计设置",
+    "disclosure": "只有在您同意后，我们才会使用 {provider} 统计网站访问情况。这些统计不包括扩展程序的使用情况或您的听歌记录。您可以随时在“统计设置”中撤回同意。"
+  },
+  "zh-TW": {
+    "title": "網站流量統計",
+    "message": "是否允許使用 {provider} 的選用 Cookie，統計網頁瀏覽量、流量來源和安裝按鈕的點擊次數？",
+    "allow": "允許",
+    "decline": "拒絕",
+    "settings": "統計設定",
+    "disclosure": "只有在您同意後，我們才會使用 {provider} 統計網站流量。統計範圍不包含擴充功能的使用情形或您的聆聽紀錄。您可以隨時在「統計設定」中撤回同意。"
+  }
+}

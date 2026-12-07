@@ -6,13 +6,15 @@ import re
 from pathlib import Path
 import shutil
 
-from l10n.generate import LOCALES, ORIGIN, generate, localized
+from l10n.generate import GA4_MEASUREMENT_ID, LOCALES, ORIGIN, generate, localized
 
 root = Path(__file__).parent
 # GitHub Pages supports CSP via HTML metadata. All media ships in the same artifact.
+analytics_script = " https://www.googletagmanager.com" if GA4_MEASUREMENT_ID else ""
+analytics_data = " https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com" if GA4_MEASUREMENT_ID else ""
 policy = (
-    "default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; "
-    "style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; "
+    f"default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:{analytics_script}; "
+    f"style-src 'self' 'unsafe-inline'; connect-src 'self'{analytics_data}; img-src 'self' data: blob:{analytics_data}; "
     "font-src 'self' data:; media-src 'self' blob:; worker-src 'self' blob:; "
     "frame-src 'none'; form-action 'none'; base-uri 'self'"
 )

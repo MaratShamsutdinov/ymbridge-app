@@ -6,6 +6,31 @@
       .filter(code => code !== 'auto');
   if (!supported.length) return;
 
+  const referralHash = '#ym-ref=';
+  function publicReferrerOrigin(value) {
+    try {
+      const { protocol, hostname } = new URL(value);
+      if (!['https:', 'http:'].includes(protocol) || hostname === location.hostname ||
+          !/\.(?:[a-z]{2,63}|xn--[a-z0-9-]+)$/.test(hostname) ||
+          /\.(?:localhost|local|internal|test|invalid|example|onion|home\.arpa)$/.test(hostname)) return '';
+      return protocol + '//' + hostname;
+    } catch { return ''; }
+  }
+
+  // The fragment never reaches the server. Consume it before other scripts see this URL.
+  if (location.hash.startsWith(referralHash)) {
+    try {
+      const value = decodeURIComponent(location.hash.slice(referralHash.length));
+      const origin = publicReferrerOrigin(value);
+      if (origin && value === origin) {
+        history.replaceState(history.state, '', location.pathname + location.search);
+        if (document.referrer && new URL(document.referrer).origin === location.origin) {
+          window.ymLandingReferrer = origin;
+        }
+      }
+    } catch { /* Leave an unrelated or malformed anchor alone. */ }
+  }
+
   function matchLanguage(tag, supported) {
     const parts = String(tag || '').replace(/_/g, '-').toLowerCase().split('-');
     const exact = supported.find(code => code.toLowerCase() === parts.join('-'));
@@ -45,7 +70,13 @@
     } else {
       url.searchParams.delete('lang');
     }
-    if (url.href !== location.href) location[replace ? 'replace' : 'assign'](url.href);
+    if (url.href === location.href) return;
+    if (replace) {
+      window.ymLanguageRedirect = true;
+      const origin = window.ymLandingReferrer || publicReferrerOrigin(document.referrer);
+      if (origin && !url.hash) url.hash = referralHash + encodeURIComponent(origin);
+    }
+    location[replace ? 'replace' : 'assign'](url.href);
   }
 
   document.addEventListener('change', event => {

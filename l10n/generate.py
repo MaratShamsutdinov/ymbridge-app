@@ -4,6 +4,7 @@ from html import escape
 from html.parser import HTMLParser
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -24,6 +25,11 @@ TEXT_ATTRIBUTES = {"alt", "title", "aria-label", "placeholder"}
 SITEMAP = "http://www.sitemaps.org/schemas/sitemap/0.9"
 XHTML = "http://www.w3.org/1999/xhtml"
 STORE_URL = "https://chromewebstore.google.com/detail/cjemkikpabifhldcdkopinpejahljcin"
+GA4_MEASUREMENT_ID = os.environ.get("GA4_MEASUREMENT_ID", "").strip()
+if GA4_MEASUREMENT_ID and not re.fullmatch(r"G-[A-Z0-9]+", GA4_MEASUREMENT_ID):
+    raise ValueError("Invalid GA4 measurement ID")
+ANALYTICS_PROVIDER = "Google Analytics 4"
+ANALYTICS_COPY = json.loads((HERE / "analytics-consent.json").read_text(encoding="utf-8"))
 
 
 def localized(route, locale):
@@ -67,6 +73,33 @@ def switcher(locale, error_page=False):
             + "".join(options) + "</select></label>")
 
 
+def analytics_text(locale, key):
+    return escape(ANALYTICS_COPY[locale][key].replace("{provider}", ANALYTICS_PROVIDER))
+
+
+def analytics_banner(catalogs, locale):
+    policy_url = localized("/privacy-policy/", locale)
+    policy_label = escape(translate("Политика конфиденциальности", locale, catalogs))
+    return (
+        '<aside data-analytics-banner hidden role="region" aria-labelledby="ym-analytics-title">'
+        f'<h2 id="ym-analytics-title">{analytics_text(locale, "title")}</h2>'
+        f'<p>{analytics_text(locale, "message")} <a href="{policy_url}">{policy_label}</a></p>'
+        '<div class="ym-analytics-actions">'
+        f'<button type="button" data-analytics-choice="allow">{analytics_text(locale, "allow")}</button>'
+        f'<button type="button" data-analytics-choice="decline">{analytics_text(locale, "decline")}</button>'
+        '</div></aside>'
+    )
+
+
+def analytics_settings(locale):
+    return (f'<button type="button" class="copy-item -p" data-analytics-settings>'
+            f'{analytics_text(locale, "settings")}</button>')
+
+
+def analytics_disclosure(locale):
+    return f'<p>{analytics_text(locale, "disclosure")}</p><p>{analytics_settings(locale)}</p>'
+
+
 def read_catalogs():
     catalogs = {}
     for locale in LOCALES:
@@ -94,6 +127,11 @@ def head_links(route, locale):
         f'<meta property="og:locale" content="{OG_LOCALES[locale]}">',
     ]
     if route != "/404/":
+        if GA4_MEASUREMENT_ID:
+            tags.extend([
+                '<link rel="stylesheet" href="/ym-lang/analytics.css">',
+                f'<script defer src="/ym-lang/analytics.js" data-measurement-id="{GA4_MEASUREMENT_ID}"></script>',
+            ])
         url = ORIGIN + localized(route, locale)
         tags.extend([f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">'])
         tags += [f'<link rel="alternate" hreflang="{code}" href="{url}">' for code, url in links(route)]
@@ -114,6 +152,8 @@ class Page(HTMLParser):
         self.redirects = redirects
         self.catalogs = catalogs
         self.has_switcher = False
+        self.after_privacy_link = False
+        self.after_analytics_paragraph = False
         self.feed(source)
         self.close()
 
@@ -147,6 +187,9 @@ class Page(HTMLParser):
             self.has_switcher = True
         if tag == "span" and "ym-title-product" in (attrs.get("class") or "").split():
             self.product_heading = True
+        if tag == "a":
+            self.after_privacy_link = (attrs.get("href") == "/privacy-policy/" and
+                                       "copy-item" in (attrs.get("class") or "").split())
         if tag in {"script", "style"}:
             self.raw = True
         edits = {}
@@ -199,6 +242,8 @@ class Page(HTMLParser):
             self.raw = False
         if tag == "head":
             self.parts.append(partial(head_links, self.route))
+        if tag == "body" and GA4_MEASUREMENT_ID and self.route != "/404/":
+            self.parts.append(partial(analytics_banner, self.catalogs))
         if tag == "header" and not self.has_switcher and self.route == "/404/":
             self.parts.append(partial(switcher, error_page=True))
             self.has_switcher = True
@@ -206,6 +251,14 @@ class Page(HTMLParser):
         line, column = self.getpos()
         start = self.line_offsets[line - 1] + column
         self.parts.append(self.source[start:self.source.index(">", start) + 1])
+        if tag == "a" and self.after_privacy_link:
+            if GA4_MEASUREMENT_ID:
+                self.parts.extend([" ", analytics_settings])
+            self.after_privacy_link = False
+        if tag == "p" and self.after_analytics_paragraph:
+            if GA4_MEASUREMENT_ID:
+                self.parts.append(analytics_disclosure)
+            self.after_analytics_paragraph = False
 
     def feed(self, data):
         self.source = data
@@ -213,6 +266,8 @@ class Page(HTMLParser):
         super().feed(data)
 
     def handle_data(self, data):
+        if self.route == "/privacy-policy/" and data.strip() == "Аналитика и реклама":
+            self.after_analytics_paragraph = True
         if self.raw:
             self.parts.append(data)
         elif self.product_heading and data.strip() in {"Яндекс", "Музыка"}:
@@ -254,6 +309,8 @@ def generate(site, redirects):
     public_assets.mkdir(exist_ok=True)
     for ext in ("css", "js"):
         shutil.copyfile(HERE / f"language.{ext}", public_assets / f"ui.{ext}")
+        if GA4_MEASUREMENT_ID:
+            shutil.copyfile(HERE / f"analytics.{ext}", public_assets / f"analytics.{ext}")
     for route in [*routes, "/404/"]:
         relative = route.lstrip("/") + "index.html"
         source = (site / relative).read_text(encoding="utf-8")

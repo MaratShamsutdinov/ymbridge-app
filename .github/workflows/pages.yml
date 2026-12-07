@@ -32,7 +32,10 @@ jobs:
             esac
           done < ../release.sha256
           sha256sum --check --quiet ../release.sha256
+      - run: node --test tests/analytics.test.cjs
       - run: python3 prepare-pages.py
+        env:
+          GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site

@@ -1,0 +1,41 @@
+[data-analytics-banner][hidden] { display: none; }
+[data-analytics-banner] {
+  position: fixed;
+  z-index: 9999;
+  inset-inline-start: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(390px, calc(100vw - 32px));
+  max-height: 75vh;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 18px 20px;
+  border: 1px solid #676767;
+  border-radius: 6px;
+  background: #222;
+  color: #f1f0ee;
+  text-align: start;
+  font: 400 14px/1.45 system-ui, sans-serif;
+  pointer-events: auto;
+}
+[data-analytics-banner] h2 { margin: 0 0 6px; font: 600 18px/1.25 system-ui, sans-serif; }
+[data-analytics-banner] p { margin: 0 0 8px; }
+[data-analytics-banner] a, [data-analytics-settings] { text-decoration: underline; text-underline-offset: .15em; }
+[data-analytics-banner] a { color: inherit; }
+[data-analytics-choice] {
+  margin-block-start: 10px;
+  margin-inline-end: 6px;
+  min-height: 38px;
+  padding: 7px 14px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+[data-analytics-settings] { background: transparent; color: inherit; font: inherit; cursor: pointer; }
+[data-analytics-choice]:focus-visible, [data-analytics-banner] a:focus-visible,
+[data-analytics-settings]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (hover: hover) {
+  [data-analytics-choice]:hover { color: #222; background: #f1f0ee; }
+}

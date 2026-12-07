@@ -30,4 +30,5 @@ function ymSyncPageHead(nextPage) {
   for (const tag of nextPage.head.querySelectorAll(selector)) {
     document.head.append(document.importNode(tag, true));
   }
+  document.dispatchEvent(new Event('ym:pageview'));
 }
