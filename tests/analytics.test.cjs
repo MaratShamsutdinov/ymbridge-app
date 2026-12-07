@@ -103,6 +103,12 @@ test('consent produces one initial pageview and one per distinct canonical SPA p
   assert.equal(page.scripts.length, 1);
   assert.equal(page.scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=' + measurementId);
   assert.equal(page.calls('consent')[0][2].analytics_storage, 'denied');
+  const bootstrap = page.calls();
+  const disableAutoView = bootstrap.findIndex(([command, key, value]) =>
+    command === 'set' && key === 'send_page_view' && value === false);
+  assert.ok(disableAutoView >= 0 && disableAutoView < bootstrap.findIndex(([command]) => command === 'js'),
+    'suppress the implicit SDK pageview before bootstrap, while individual events remain cancellable');
+  assert.equal(page.events('page_view').length, 0);
   page.loadSdk();
   const granted = page.calls('consent').at(-1)[2];
   assert.equal(granted.analytics_storage, 'granted');
@@ -121,6 +127,9 @@ test('consent produces one initial pageview and one per distinct canonical SPA p
   ]);
   assert.equal(configs[0].page_referrer, 'https://example.net/');
   assert.equal(configs[1].page_referrer, 'https://ymbridge.app/ru/');
+  const globalContexts = page.calls('set').map(call => call[1]).filter(value => typeof value === 'object');
+  assert.deepEqual(globalContexts.map(context => context.page_location), configs.map(config => config.page_location));
+  assert.deepEqual(globalContexts.map(context => context.page_referrer), configs.map(config => config.page_referrer));
   assert.ok(configs.every(config => config.send_page_view === false && config.allow_google_signals === false));
   assert.deepEqual(configs.map(config => config.update), [false, true, true]);
   assert.equal(page.events('page_view').length, 3);

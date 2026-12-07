@@ -15,6 +15,7 @@ HERE = Path(__file__).parent
 ORIGIN = "https://ymbridge.app"
 LOCALES = json.loads((HERE / "locales.json").read_text(encoding="utf-8"))
 LANGUAGE_SCRIPT_VERSION = hashlib.sha256((HERE / "language.js").read_bytes()).hexdigest()[:12]
+ANALYTICS_SCRIPT_VERSION = hashlib.sha256((HERE / "analytics.js").read_bytes()).hexdigest()[:12]
 OG_LOCALES = dict(zip(
     ("de", "en", "es", "fr", "he", "ja", "ko", "pl", "pt-BR", "ro", "ru", "tr", "uk", "zh-CN", "zh-TW"),
     ("de_DE", "en_US", "es_ES", "fr_FR", "he_IL", "ja_JP", "ko_KR", "pl_PL", "pt_BR", "ro_RO", "ru_RU", "tr_TR", "uk_UA", "zh_CN", "zh_TW"),
@@ -130,7 +131,7 @@ def head_links(route, locale):
         if GA4_MEASUREMENT_ID:
             tags.extend([
                 '<link rel="stylesheet" href="/ym-lang/analytics.css">',
-                f'<script defer src="/ym-lang/analytics.js" data-measurement-id="{GA4_MEASUREMENT_ID}"></script>',
+                f'<script defer src="/ym-lang/analytics.js?v={ANALYTICS_SCRIPT_VERSION}" data-measurement-id="{GA4_MEASUREMENT_ID}"></script>',
             ])
         url = ORIGIN + localized(route, locale)
         tags.extend([f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">'])

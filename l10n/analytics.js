@@ -41,11 +41,16 @@
       const value = current.searchParams.get(key);
       if (value && /^[\p{L}\p{N} _.,~-]{1,120}$/u.test(value)) page.searchParams.set(key, value);
     }
-    const title = document.querySelector('meta[property="og:title"]')?.content || document.title;
-    // Set stream-level context too: automatic session/engagement events inherit the safe URL.
+    const context = {
+      page_location: page.href,
+      page_referrer: referrer,
+      page_title: document.querySelector('meta[property="og:title"]')?.content || document.title,
+    };
+    // The tag can otherwise fall back to the full browser URL for its event defaults.
+    send('set', context);
     send('config', measurementId, {
-      update: !first, send_page_view: false, page_location: page.href, page_referrer: referrer,
-      page_title: title, cookie_domain: location.hostname, allow_google_signals: false,
+      ...context, update: !first, send_page_view: false,
+      cookie_domain: location.hostname, allow_google_signals: false,
       allow_ad_personalization_signals: false,
     });
     send('event', 'page_view', {send_to: measurementId});
@@ -67,6 +72,8 @@
       window.dataLayer ||= [];
       window.gtag ||= function () { window.dataLayer.push(arguments); };
       window.gtag('consent', 'default', denied);
+      // Suppress gtag's implicit startup view before running the SDK bootstrap.
+      window.gtag('set', 'send_page_view', false);
       window.gtag('js', new Date());
       script = document.createElement('script');
       script.async = true;
