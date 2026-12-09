@@ -71,6 +71,7 @@ def install_runtime(site: Path, catalogs: dict[str, dict[str, str]]) -> None:
     station_source = (site / STATION).read_text(encoding="utf-8")
     manifest_source = (site / MANIFEST).read_text(encoding="utf-8")
     badge_source = (site / BADGE).read_text(encoding="utf-8")
+    hero_css_version = hashlib.sha256((site / "ym-hero.css").read_bytes()).hexdigest()[:12]
     urls = {}
     for locale, catalog in {**catalogs, "ru": {}}.items():
         station = json.loads(station_source)
@@ -86,12 +87,13 @@ def install_runtime(site: Path, catalogs: dict[str, dict[str, str]]) -> None:
                            ">" + escape(translated("Управление воспроизведением", locale, catalog)) + "<")
         urls[locale] = {
             "/" + bundle: module_url,
+            "/ym-hero.css": "/ym-hero.css?v=" + hero_css_version,
             "/" + STATION: emit(site, STATION, locale, dumps(station)),
             "/" + MANIFEST: emit(site, MANIFEST, locale, dumps(manifest)),
             "/" + BADGE: emit(site, BADGE, locale, badge),
         }
     # Rewrite just these asset URLs. Avoid reserializing inline SVG and CSS in pages.
-    originals = "|".join(re.escape("/" + asset) for asset in (bundle, STATION, BADGE, MANIFEST))
+    originals = "|".join(re.escape("/" + asset) for asset in (bundle, STATION, BADGE, MANIFEST, "ym-hero.css"))
     asset_url = re.compile(r"""(?P<q>["'])(?P<path>""" + originals + r""")(?:\?[^"']*)?(?P=q)""")
     page_lang = re.compile(r"""<html\b[^>]*\blang=["']([^"']+)["']""", re.I)
     for page in site.rglob("*.html"):

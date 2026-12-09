@@ -13,8 +13,17 @@
 .ym-home .heroHome[data-heroHome] .ym-title-product{grid-column:1;grid-row:1;min-width:0}
 .ym-home .heroHome[data-heroHome] .ym-title-tagline{grid-column:1/-1;grid-row:2}
 .ym-home .heroHome[data-heroHome] .ym-title-line{display:block;white-space:nowrap}
-.ym-home .heroHome[data-heroHome] .hero-video{aspect-ratio:16/9;height:auto;min-height:0;background:#202020}
+.ym-home .heroHome[data-heroHome] .hero-video{position:relative;aspect-ratio:16/9;height:auto;min-height:0;background:#202020}
 .ym-home .heroHome[data-heroHome] .hero-video video{object-fit:cover}
+.hero-video .ym-video-progress,.hero-video .ym-video-action{
+  position:absolute;right:clamp(10px,1.3vw,20px);bottom:clamp(10px,1.3vw,20px);z-index:1;
+  margin:0;padding:4px 6px;border:0;border-radius:2px;background:rgba(24,24,24,.75);color:#e5e5e5;
+  font:400 11px/1.2 "YM Aux Mono Cyrillic",monospace;font-variant-numeric:tabular-nums;
+}
+.hero-video .ym-video-progress{pointer-events:none}
+.hero-video .ym-video-action{min-width:32px;min-height:32px;cursor:pointer}
+.hero-video .ym-video-action:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.hero-video .ym-video-progress[hidden],.hero-video .ym-video-action[hidden]{display:none}
 .ym-home .heroHome[data-heroHome] .ym-aside-screen{display:flex;flex-direction:column;min-height:100svh;flex:none}
 .ym-home .heroHome[data-heroHome] .aside-block{display:block;flex:none;order:0;height:auto;min-height:0;width:100%;padding:25rem 4rem 4rem}
 .ym-home .heroHome[data-heroHome] .aside-label{font-family:var(--ym-copy-font);font-size:clamp(26px,2.177778vw,32px);font-weight:400;line-height:1.05;letter-spacing:-.015em;font-optical-sizing:none;font-variation-settings:"opsz" 14;color:#202020;width:100%;max-width:none}
