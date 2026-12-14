@@ -4080,6 +4080,143 @@ ymCinemaSync=()=>{
   areas.forEach(area=>observer.observe(area));media.addEventListener('change',sync);render(0);
   return {destroy(){destroyed=true;observer.disconnect();media.removeEventListener('change',sync);if(active)q.ticker.remove(tick);active=false}};
 }
+async function ymDownloadAlpine(src, size, signal, progress) {
+    const manifest = {"chunkSize":1048576,"hashes":["62e47e33cfc13c72839223d1d20c5bc0d2476df829460c9557f33e6441ede469","b9b6036d7af5b7ab5b0d98b349a58eefe5beeaef69b3bdc7af0dc9668ef73318","ba1e53a6d0b1af5e9a3fe0c007c96eba5a836423042a24fe0b513509d31c60ba","340f344adccbc092452829376e8669c7e72a90b1b8883220ae5b5521057f91b3","44519c0ade09f5e7bb01d615973331857473ba7508ed46cd0b4d66951f8ac4f9","1d1d83af4da2e1b3b34613f6df13ba1809a031dfaa117d5d3087103fe3df0292","bea8793a4d035165c3513b670185bfd05c0dc78d3481555fd07c6e65bb51c7c6","2f73183a3e712be2f481948e3d0dea5b9d162a4f87bc53670d034461aa6d6c3c","b706fec39f1976b8e52de1382d02622d182eeb674ae13ca07dd82214516708dc","51bc484da71fda0e9e9b892d2654e80270f11c096b8b2d7b77ad33264f605904","3200f96f9fe1516704797505aba9c36be42e35c3d3830e4f2ed65ae06d80d441","0e1c3f2712da143ad9076521d2c92ee59a8705792238912af54372619f7643e6","52e1688a83bc9d41246b40fc5a9fe2d109c702353dac7a4d30d85df5e27b4cf3","29acf921b01a5748987fa8cc7ed7b3d6957854a65f8fb364caa127a05e2abd18","ba56c9e05ad06d73762fd46ce44fa80d2b715164335fe1f41cbe8b8b41e71df1","fb7d800165861eee3048af0ea1c22f466d426755afdba6f3ed91d51806ad617c","dd708f902a52e1f7429e91b1af419c282a5039acfc54f386e346851bb82fb5f3","daa2df43a7af11df07eabd1fe581244990e933a18f79b841db6d693210b7372b","27f1bbfaa1ec66f412b5517728e947e9533d714b3d921da3eab0a35dca97ece1","c84bce5e49a34e3b0e293497e11e9697b5750178d6d74513cccbf12dc5ae052b","d844f2be8bd295728cd313385be652261ebf4ed29e6fb01c31f31604ee0824f0","f6e96dd9694e6b5f78462c595fec6b61164d4ff4b9464122e22086f7379d59d9","62c1f91f298da96c3b229b467034375b16cf5e0b8ae5031a328f8272d89568b5","f1b240182238df55053265a95f58d801a9049c9f8b7a37e4f7d7ad5e4a9fa1a6","f31be275d249d5f192e04811b5e50c94f1fe14ff9295b2be6095d9c2025e985f","ad77ec3eac40704d8a92cdceed8d0fef3b808dffb7effb91b44b7841dbec9618","458a66cbe6f320c005ee723452b2d9f9387592f40d5000113bec71dd3f1a5d08","bcb5e314a873256b58028c8fb452337110d4273d325b97f2164ee00cead51266","79c4e79892cc591c2c258449a503326e3b350bca25eddbc7c5d244a4d17bc5c8","52beb9d616175bfceb6f14ec2fd17056936ac4cf4c2fda465d2aa0882448d0c7","4ce62967b2c4dd17aa3cc8f38efd8815e9c4fef48c89f831cd4b3ce290e0b824","ca3e2b5ba4607d86d28fb199ed4c0843a3bc0e9dbd989d346b45b8f15fc5d02b"],"digest":"9686f6d87ac36dbe0c91604f7f276a81bfd728592eee691ea4a236d3287bb3ab"};
+    const url = new URL(src, location.href);
+    const mirrors = [url.href];
+    if (location.origin === 'https://ymbridge.app' && url.origin === location.origin) {
+        mirrors.push('https://media.ymbridge.app' + url.pathname);
+        mirrors.push('https://ymbridge-alpine-9686f6d8.storage.yandexcloud.net' + url.pathname);
+    }
+
+    async function matches(bytes, digest) {
+        const hash = await crypto.subtle.digest('SHA-256', bytes);
+        const hex = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+        return hex === digest;
+    }
+
+    function transfer(source, range, update, controller) {
+        return new Promise((resolve, reject) => {
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', source);
+            xhr.responseType = 'arraybuffer';
+            if (range) xhr.setRequestHeader('Range', 'bytes=' + range.start + '-' + range.end);
+            const stop = () => xhr.abort();
+            const finish = (bytes) => {
+                clearTimeout(timer);
+                signal.removeEventListener('abort', stop);
+                controller?.signal.removeEventListener('abort', stop);
+                if (bytes) resolve(bytes);
+                else reject(new Error('Incomplete alpine video response'));
+            };
+            const idleLimit = range ? 6500 : 30000;
+            let timer = setTimeout(stop, idleLimit);
+            xhr.onprogress = event => {
+                clearTimeout(timer);
+                timer = setTimeout(stop, idleLimit);
+                update(event.loaded);
+            };
+            xhr.onerror = xhr.onabort = xhr.ontimeout = () => finish(null);
+            xhr.onreadystatechange = () => {
+                // A mirror ignoring Range must not download a whole copy for each part.
+                if (range && xhr.readyState === 2 && xhr.status !== 206) stop();
+            };
+            xhr.onload = () => {
+                const start = range?.start ?? 0;
+                const end = range?.end ?? size - 1;
+                const header = 'bytes ' + start + '-' + end + '/' + size;
+                const valid = (!range && xhr.status === 200) ||
+                    (xhr.status === 206 && xhr.getResponseHeader('Content-Range') === header);
+                finish(valid && xhr.response?.byteLength === end - start + 1 ? xhr.response : null);
+            };
+            signal.addEventListener('abort', stop, { once: true });
+            controller?.signal.addEventListener('abort', stop, { once: true });
+            xhr.send();
+        });
+    }
+
+    const verified = manifest && globalThis.crypto?.subtle && size > 0;
+    const cacheKey = url.href;
+    let cache;
+    if (verified && 'caches' in globalThis) {
+        try {
+            cache = await caches.open('ym-alpine-v1');
+            const saved = await cache.match(cacheKey);
+            if (saved && saved.headers.get('X-YM-Digest') === manifest.digest) {
+                const blob = await saved.blob();
+                if (blob.size === size && await matches(await blob.arrayBuffer(), manifest.digest)) return blob;
+            }
+        } catch {
+            // Private browsing and storage quotas can disable CacheStorage.
+            cache = null;
+        }
+    }
+
+    async function parallelDownload() {
+        const { chunkSize, hashes } = manifest;
+        const parts = new Array(hashes.length);
+        const waiting = hashes.map((_, index) => index);
+        const active = new Map();
+        const loaded = hashes.map(() => 0);
+
+        async function worker(source) {
+            while (!signal.aborted) {
+                let index = waiting.shift();
+                if (index === undefined) {
+                    // Finish the tail on a free mirror if another source is lagging.
+                    const slow = [...active.entries()].find(([, requests]) => requests.size === 1);
+                    if (!slow) return;
+                    index = slow[0];
+                }
+                const requests = active.get(index) || new Set();
+                const controller = new AbortController();
+                requests.add(controller);
+                active.set(index, requests);
+                const start = index * chunkSize;
+                const end = Math.min(start + chunkSize, size) - 1;
+                try {
+                    const bytes = await transfer(source, { start, end }, count => {
+                        loaded[index] = Math.max(loaded[index], Math.min(count, end - start + 1));
+                        progress(loaded.reduce((total, value) => total + value, 0));
+                    }, controller);
+                    if (!await matches(bytes, hashes[index])) throw new Error('Alpine part digest mismatch');
+                    if (parts[index] || signal.aborted) return;
+                    parts[index] = bytes;
+                    loaded[index] = bytes.byteLength;
+                    active.delete(index);
+                    requests.delete(controller);
+                    for (const other of requests) other.abort();
+                } catch {
+                    requests.delete(controller);
+                    if (!requests.size && !parts[index]) {
+                        active.delete(index);
+                        waiting.unshift(index);
+                    }
+                    return;
+                }
+            }
+        }
+
+        await Promise.all(mirrors.map(worker));
+        if (signal.aborted || parts.includes(undefined)) return null;
+        return new Blob(parts, { type: 'video/mp4' });
+    }
+
+    if (signal.aborted) return null;
+    let blob = verified && mirrors.length > 1 ? await parallelDownload() : null;
+    if (signal.aborted) return null;
+    if (!blob) {
+        const bytes = await transfer(url.href, null, progress);
+        if (verified && !await matches(bytes, manifest.digest)) throw new Error('Alpine video digest mismatch');
+        blob = new Blob([bytes], { type: 'video/mp4' });
+    }
+    if (cache && !signal.aborted) {
+        const headers = { 'Content-Type': blob.type, 'X-YM-Digest': manifest.digest };
+        cache.put(cacheKey, new Response(blob, {headers})).catch(() => {});
+    }
+    return blob;
+}
+
 function ymMountAlpineVideo(video) {
     const frame = video.parentElement;
     const expectedBytes = Number(video.dataset.ymVideoBytes);
@@ -4158,43 +4295,29 @@ function ymMountAlpineVideo(video) {
         }
     }
 
-    function download() {
+    async function download() {
         if (destroyed || request || movie) return;
         showPercent(0);
         progress.hidden = false;
         action.hidden = true;
-        const xhr = new XMLHttpRequest();
-        request = xhr;
-        xhr.open('GET', video.dataset.ymVideoSrc);
-        xhr.responseType = 'blob';
-        xhr.onprogress = event => {
-            const total = event.lengthComputable && event.total ? event.total : expectedBytes;
-            if (request === xhr && total > 0) {
-                showPercent(Math.min(99, Math.floor(100 * event.loaded / total)));
-            }
-        };
-        xhr.onerror = xhr.onabort = () => {
-            if (request !== xhr) return;
-            request = null;
-            offerPlay();
-        };
-        xhr.onload = () => {
-            if (request !== xhr) return;
-            request = null;
-            const blob = xhr.response;
-            const wholeRange = xhr.status === 206 && expectedBytes > 0 &&
-                xhr.getResponseHeader('Content-Range') === 'bytes 0-' + (expectedBytes - 1) + '/' + expectedBytes;
-            if ((xhr.status !== 200 && !wholeRange) || !blob?.size ||
-                (expectedBytes > 0 && blob.size !== expectedBytes)) {
-                offerPlay();
-                return;
-            }
+        const controller = new AbortController();
+        request = controller;
+        let percent = 0;
+        try {
+            const blob = await ymDownloadAlpine(video.dataset.ymVideoSrc, expectedBytes, controller.signal, bytes => {
+                percent = Math.max(percent, Math.min(99, Math.floor(100 * bytes / expectedBytes)));
+                if (!destroyed) showPercent(percent);
+            });
+            if (destroyed || !blob) return;
             movie = URL.createObjectURL(blob);
             showPercent(100);
             video.src = movie;
             playIfVisible();
-        };
-        xhr.send();
+        } catch {
+            if (!destroyed) offerPlay();
+        } finally {
+            request = null;
+        }
     }
 
     function activate() {
