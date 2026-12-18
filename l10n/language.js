@@ -102,6 +102,39 @@
     if (language !== current) return;
   }
 
+  // The desktop headline runs down the panel. In the horizontal layout
+  // allow line breaks but keep each word inside the padded text column.
+  let titleFrame;
+  const titleChanges = new MutationObserver(scheduleTitleFit);
+  function scheduleTitleFit() {
+    if (titleFrame) return;
+    titleFrame = requestAnimationFrame(() => {
+      titleFrame = 0;
+      titleChanges.disconnect();
+      for (const box of document.querySelectorAll('.tabPanel[data-ym-mechanics] .tabPanel-title, .CTALayout-title')) {
+        titleChanges.observe(box, {childList: true, subtree: true, attributes: true, attributeFilter: ['class']});
+        if (!box.clientWidth) continue;
+        const rotated = box.classList.contains('-rotate-text');
+        const css = getComputedStyle(box);
+        const width = box.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+        const headings = [...box.querySelectorAll('h2.title-text')];
+        box.setAttribute('data-ym-measure', '');
+        const widths = headings.map(el => el.offsetWidth);
+        box.removeAttribute('data-ym-measure');
+        headings.forEach((el, i) => {
+          if (!widths[i]) return;
+          // Reserve room on both ends for the character reveal and font overhangs.
+          const limit = rotated ? 86 * 100 / widths[i] + 'vh' : (width - 4) * 100 / widths[i] + 'px';
+          el.style.setProperty('--ym-heading-limit', limit);
+        });
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', scheduleTitleFit, {once: true});
+  document.addEventListener('ym:pageview', scheduleTitleFit);
+  document.fonts.addEventListener('loadingdone', scheduleTitleFit);
+  window.addEventListener('resize', scheduleTitleFit);
+
   function initializePicker() {
     const select = document.querySelector(selector);
     if (select) select.value = !saved && language === browser && !query ? 'auto' : language;

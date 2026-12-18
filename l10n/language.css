@@ -51,3 +51,52 @@
   .header .desktop-menu .ym-logo { max-width: min(60vw, calc(100vw - 158px)); }
   .ym-language-picker { min-height: 32px; min-width: 43px; padding: 0 8px; margin-inline-end: 6px; }
 }
+
+/* Preserve the rotation and the existing per-character transition. The text
+   advance, including tracking, must scale with the type, not the viewport. */
+.tabPanel[data-ym-mechanics] .tabPanel-title .title-text {
+  letter-spacing: -.02em;
+}
+@media (min-width: 1280px) {
+  :is(.tabPanel-title, .CTALayout-title).-rotate-text > h2.title-text {
+    font-size: min(16vh, var(--ym-heading-limit, 16vh));
+    width: max-content;
+    height: max-content;
+  }
+  /* The article column is on the left in Hebrew. Anchor the rotation to
+     that edge, while preserving the natural direction of the text. */
+  [dir="rtl"] :is(.tabPanel-title, .CTALayout-title).-rotate-text {
+    left: 0;
+    right: auto;
+    transform: none;
+    direction: ltr;
+  }
+  [dir="rtl"] :is(.tabPanel-title, .CTALayout-title).-rotate-text > h2.title-text {
+    direction: rtl;
+    transform: rotate(90deg) translateY(-50%) translateX(-50%);
+  }
+}
+@media (max-width: 1279px) {
+  .tabPanel[data-ym-mechanics] .item-block,
+  .tabPanel[data-ym-mechanics] .tabPanel-title {
+    min-width: 0;
+  }
+  .tabPanel[data-ym-mechanics] .tabPanel-title .title-text {
+    font-size: min(var(--ym-heading-limit, 100vw), clamp(40px, 13vw - 39px, 80px));
+    text-wrap: balance;
+  }
+}
+@media (max-width: 749px) {
+  .tabPanel[data-ym-mechanics] .tabPanel-title .title-text {
+    font-size: min(var(--ym-heading-limit, 100vw), clamp(36px, 13vw, 80px));
+  }
+}
+
+/* Measure hidden tabs too, without relying on animated character offsets. */
+:is(.tabPanel-title, .CTALayout-title)[data-ym-measure] > h2.title-text {
+  position: absolute !important;
+  inset: auto !important;
+  width: min-content;
+  font-size: 100px !important;
+}
+:is(.tabPanel-title, .CTALayout-title).-rotate-text[data-ym-measure] > h2.title-text { width: max-content; }

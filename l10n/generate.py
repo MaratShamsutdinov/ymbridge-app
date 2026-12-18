@@ -15,6 +15,7 @@ HERE = Path(__file__).parent
 ORIGIN = "https://ymbridge.app"
 LOCALES = json.loads((HERE / "locales.json").read_text(encoding="utf-8"))
 LANGUAGE_SCRIPT_VERSION = hashlib.sha256((HERE / "language.js").read_bytes()).hexdigest()[:12]
+LANGUAGE_STYLE_VERSION = hashlib.sha256((HERE / "language.css").read_bytes()).hexdigest()[:12]
 ANALYTICS_SCRIPT_VERSION = hashlib.sha256((HERE / "analytics.js").read_bytes()).hexdigest()[:12]
 OG_LOCALES = dict(zip(
     ("de", "en", "es", "fr", "he", "ja", "ko", "pl", "pt-BR", "ro", "ru", "tr", "uk", "zh-CN", "zh-TW"),
@@ -124,7 +125,7 @@ def links(route):
 
 def head_links(route, locale):
     tags = [
-        '<link rel="stylesheet" href="/ym-lang/ui.css">',
+        f'<link rel="stylesheet" href="/ym-lang/ui.css?v={LANGUAGE_STYLE_VERSION}">',
         f'<meta property="og:locale" content="{OG_LOCALES[locale]}">',
     ]
     if route != "/404/":
