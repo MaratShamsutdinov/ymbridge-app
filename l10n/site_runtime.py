@@ -56,10 +56,17 @@ def localize_bundle(site, bundle, catalogs):
     text = patch_text(text, "const sample = 'Яндекс Музыка Всегда под рукой';",
                       "const sample = document.querySelector('h1')?.textContent || document.title;")
     text = patch_text(text, "new Jf(s,{type:h,...c})", "ymSplitText(s,{type:h,...c})")
+    # The card grid grows left in RTL. Reverse the translation for the initial
+    # position, each click and both wraparound jumps, keeping DOM order intact.
+    text = patch_text(text, "this.track,{x:-", "this.track,{x:ymCardDirection()*", 4)
+    # Only the pull-up carousel switches to native scrolling on small screens.
+    text = patch_text(text, "s===0&&q.set(this.controls,{autoAlpha:0})}on(){this.isMobile||",
+                      "ymResizeCards(this,q)}on(){this.isMobile||")
     # Taxi replaces the view and document.title but leaves the previous page's metadata.
     text = patch_text(text, 'n.renderer.update(),Js.emit("NAVIGATE_IN"',
                       'n.renderer.update(),ymSyncPageHead(n.page),Js.emit("NAVIGATE_IN"')
-    helper = (Path(__file__).parent / "taxi-head.js").read_text(encoding="utf-8")
+    helper = "\n".join((Path(__file__).parent / name).read_text(encoding="utf-8")
+                       for name in ("taxi-head.js", "cards.js"))
     return emit(site, bundle, "i18n", f"const ymLabels = {dumps(labels)};\n{helper}\n{text}")
 
 

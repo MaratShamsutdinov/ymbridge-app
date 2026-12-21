@@ -42,6 +42,14 @@
 .ym-language-error { position: fixed; top: 16px; right: 12px; z-index: 20; }
 /* The mark is wider than its link box. Group the picker with the menu at either edge. */
 [dir="rtl"] .ym-language-picker { margin-left: 8px; margin-right: auto; }
+/* The inner track owns mobile scrolling. Focusing an arrow must not scroll
+   the outer section horizontally, taking its title and both controls away. */
+.pullupSlider[data-pullupslider] { overflow: clip; }
+/* In RTL the previous button is on the right, and the next button on the left. */
+[dir="rtl"] .pullupSlider-controls .icon { transform: scaleX(-1); }
+[dir="rtl"] .desktop-menu.ym-over-cards:not(:focus-within):not(:has(.burger.active)) {
+  transform: translateY(calc(-100% - 12px));
+}
 :root:not(:lang(ru)) .ym-home .heroHome[data-heroHome] .ym-copy-line,
 :root:not(:lang(ru)) .ym-home .heroHome[data-heroHome] .ym-title-tagline {
   white-space: normal;
