@@ -1,0 +1,212 @@
+{
+  "de": {
+    "keyboard-shortcuts": {
+      "title": "Tastenkürzel für Yandex Music in Chrome",
+      "description": "Belege Tasten für Pause, Titelwechsel und Lautstärke. Erfahre, wie du Yandex Music auch aus anderen Programmen steuerst und Tastenkonflikte behebst."
+    },
+    "obs-now-playing": {
+      "title": "Yandex Music in OBS Studio anzeigen",
+      "description": "Zeige Titel, Interpret und Cover in deiner OBS-Szene an. Wähle einen Exportordner und verknüpfe die Text- und Bilddateien mit OBS."
+    },
+    "install-lastfm": {
+      "title": "Mit Yandex Music zu Last.fm scrobbeln",
+      "description": "Verbinde dein Last.fm-Konto, spiele einen Titel in Yandex Music ab und überprüfe, ob der erste Scrobble im Hörverlauf erscheint."
+    }
+  },
+  "en": {
+    "keyboard-shortcuts": {
+      "title": "Yandex Music keyboard shortcuts in Chrome",
+      "description": "Set shortcuts for pause, track changes and volume. Learn to control playback outside Chrome and resolve conflicts with other keyboard shortcuts."
+    },
+    "obs-now-playing": {
+      "title": "Show Yandex Music Now Playing in OBS Studio",
+      "description": "Add the current song, artist and cover art to your OBS scene. Choose an export folder and connect its text and image files to OBS sources."
+    },
+    "install-lastfm": {
+      "title": "Scrobble Yandex Music to Last.fm",
+      "description": "Connect your Last.fm account, play a song in Yandex Music and check your listening history for the first scrobble. Find an alternative way to sign in."
+    }
+  },
+  "es": {
+    "keyboard-shortcuts": {
+      "title": "Atajos de teclado para Yandex Music en Chrome",
+      "description": "Asigna teclas para pausar, cambiar de canción y ajustar el volumen. Controla la música fuera de Chrome y resuelve conflictos entre atajos."
+    },
+    "obs-now-playing": {
+      "title": "Cómo mostrar Yandex Music en OBS Studio",
+      "description": "Muestra el título, el artista y la portada en tu escena de OBS. Elige una carpeta de exportación y vincula los archivos de texto e imagen a las fuentes de OBS."
+    },
+    "install-lastfm": {
+      "title": "Cómo hacer scrobbling de Yandex Music en Last.fm",
+      "description": "Conecta tu cuenta de Last.fm, reproduce una canción en Yandex Music y comprueba que aparezca en el historial. Aprende otra forma de iniciar sesión."
+    }
+  },
+  "fr": {
+    "keyboard-shortcuts": {
+      "title": "Raccourcis clavier de Yandex Music dans Chrome",
+      "description": "Attribuez des raccourcis pour mettre en pause, changer de titre et régler le volume. Pilotez la lecture hors de Chrome et corrigez les conflits de touches."
+    },
+    "obs-now-playing": {
+      "title": "Afficher le titre en cours sur Yandex Music dans OBS Studio",
+      "description": "Affichez le titre, l’artiste et la pochette dans votre scène OBS. Choisissez un dossier d’export et associez les fichiers texte et image aux sources OBS."
+    },
+    "install-lastfm": {
+      "title": "Envoyer les écoutes de Yandex Music à Last.fm",
+      "description": "Connectez votre compte Last.fm, lancez un titre dans Yandex Music et vérifiez le premier scrobble dans votre historique d’écoute."
+    }
+  },
+  "he": {
+    "keyboard-shortcuts": {
+      "title": "קיצורי מקשים ל־Yandex Music ב־Chrome",
+      "description": "הגדירו מקשים להשהיה, למעבר בין שירים ולשינוי עוצמת הקול. למדו איך לשלוט בנגינה גם מחוץ ל־Chrome ולפתור התנגשויות בין קיצורים."
+    },
+    "obs-now-playing": {
+      "title": "הצגת השיר שמתנגן ב־Yandex Music ב־OBS Studio",
+      "description": "הוסיפו לסצנה ב־OBS את שם השיר, האמן ועטיפת האלבום. בחרו תיקיית ייצוא וחברו את קובצי הטקסט והתמונה למקורות ב־OBS."
+    },
+    "install-lastfm": {
+      "title": "רישום האזנות מ־Yandex Music ב־Last.fm",
+      "description": "חברו את חשבון Last.fm, נגנו שיר ב־Yandex Music ובדקו שההאזנה הראשונה מופיעה בהיסטוריה. במדריך תמצאו גם דרך חלופית להתחבר."
+    }
+  },
+  "ja": {
+    "keyboard-shortcuts": {
+      "title": "Chrome で使える Yandex Music のキーボードショートカット",
+      "description": "一時停止、曲送り、音量調整にキーを割り当てる方法を紹介します。Chrome 以外のアプリから操作する方法やショートカットが競合したときの対処法も解説します。"
+    },
+    "obs-now-playing": {
+      "title": "Yandex Music で再生中の曲を OBS Studio に表示する方法",
+      "description": "OBS のシーンに曲名、アーティスト名、ジャケットを表示します。保存先を選び、テキストと画像のファイルを OBS のソースに設定する手順を紹介します。"
+    },
+    "install-lastfm": {
+      "title": "Yandex Music の再生履歴を Last.fm に送信する方法",
+      "description": "Last.fm アカウントを連携し、Yandex Music で曲を再生して最初の Scrobble を履歴で確認します。別のログイン方法も紹介します。"
+    }
+  },
+  "ko": {
+    "keyboard-shortcuts": {
+      "title": "Chrome에서 Yandex Music 단축키 설정하기",
+      "description": "일시 정지, 곡 전환, 음량 조절에 단축키를 지정하세요. Chrome 밖에서 재생을 제어하고 단축키 충돌을 해결하는 방법도 알아보세요."
+    },
+    "obs-now-playing": {
+      "title": "OBS Studio에 Yandex Music 재생 정보 표시하기",
+      "description": "OBS 장면에 곡 제목, 아티스트, 앨범 표지를 표시하세요. 내보내기 폴더를 선택하고 텍스트와 이미지 파일을 OBS 소스에 연결하는 방법을 안내합니다."
+    },
+    "install-lastfm": {
+      "title": "Yandex Music 재생 기록을 Last.fm에 스크로블하기",
+      "description": "Last.fm 계정을 연결한 다음 Yandex Music에서 곡을 재생하고 첫 스크로블이 기록에 표시되는지 확인하세요. 다른 로그인 방법도 안내합니다."
+    }
+  },
+  "pl": {
+    "keyboard-shortcuts": {
+      "title": "Skróty klawiszowe Yandex Music w Chrome",
+      "description": "Przypisz skróty do pauzy, zmiany utworu i regulacji głośności. Steruj odtwarzaniem poza Chrome i rozwiąż konflikty skrótów."
+    },
+    "obs-now-playing": {
+      "title": "Jak pokazać utwór z Yandex Music w OBS Studio",
+      "description": "Dodaj tytuł, wykonawcę i okładkę do sceny w OBS. Wybierz folder eksportu i połącz pliki tekstu i obrazu ze źródłami w OBS."
+    },
+    "install-lastfm": {
+      "title": "Jak scrobblować z Yandex Music do Last.fm",
+      "description": "Połącz konto Last.fm, odtwórz utwór w Yandex Music i sprawdź, czy pierwszy scrobble pojawił się w historii odsłuchów."
+    }
+  },
+  "pt-BR": {
+    "keyboard-shortcuts": {
+      "title": "Atalhos de teclado do Yandex Music no Chrome",
+      "description": "Defina atalhos para pausar, trocar de faixa e ajustar o volume. Aprenda a controlar a reprodução fora do Chrome e a resolver conflitos entre atalhos."
+    },
+    "obs-now-playing": {
+      "title": "Como mostrar a faixa do Yandex Music no OBS Studio",
+      "description": "Mostre o título, o artista e a capa na cena do OBS. Escolha uma pasta de exportação e vincule os arquivos de texto e imagem às fontes do OBS."
+    },
+    "install-lastfm": {
+      "title": "Como fazer scrobbling do Yandex Music no Last.fm",
+      "description": "Conecte sua conta do Last.fm, toque uma música no Yandex Music e confira o primeiro scrobble no histórico. Veja também outra forma de entrar."
+    }
+  },
+  "ro": {
+    "keyboard-shortcuts": {
+      "title": "Comenzi rapide pentru Yandex Music în Chrome",
+      "description": "Atribuie taste pentru pauză, schimbarea piesei și volum. Află cum să controlezi redarea din alte aplicații și să rezolvi conflictele dintre comenzi."
+    },
+    "obs-now-playing": {
+      "title": "Cum afișezi piesa din Yandex Music în OBS Studio",
+      "description": "Afișează titlul, artistul și coperta în scena OBS. Alege un dosar de export și conectează fișierele text și imagine la sursele din OBS."
+    },
+    "install-lastfm": {
+      "title": "Cum trimiți ascultările din Yandex Music la Last.fm",
+      "description": "Conectează contul Last.fm, redă o piesă în Yandex Music și verifică dacă primul scrobble apare în istoricul ascultărilor."
+    }
+  },
+  "ru": {
+    "keyboard-shortcuts": {
+      "title": "Горячие клавиши для Яндекс Музыки в Chrome",
+      "description": "Назначьте клавиши для паузы, смены трека и громкости. Узнайте, как управлять музыкой из других приложений и что делать, если сочетание не срабатывает."
+    },
+    "obs-now-playing": {
+      "title": "Как вывести трек из Яндекс Музыки в OBS Studio",
+      "description": "Добавьте на сцену OBS название песни, исполнителя и обложку альбома. Выберите папку для экспорта и подключите к источникам OBS файлы текста и изображения."
+    },
+    "install-lastfm": {
+      "title": "Скробблинг Яндекс Музыки в Last.fm",
+      "description": "Подключите аккаунт Last.fm, включите трек в Яндекс Музыке и проверьте первый скроббл в истории прослушиваний. В инструкции есть и запасной способ входа."
+    }
+  },
+  "tr": {
+    "keyboard-shortcuts": {
+      "title": "Chrome’da Yandex Music klavye kısayolları",
+      "description": "Duraklatma, parça değiştirme ve ses ayarı için tuş atayın. Chrome dışından çalmayı nasıl kontrol edeceğinizi ve kısayol çakışmalarını nasıl çözeceğinizi öğrenin."
+    },
+    "obs-now-playing": {
+      "title": "Yandex Music’te çalan parçayı OBS Studio’da gösterme",
+      "description": "OBS sahnenize parça adını, sanatçıyı ve kapağı ekleyin. Dışa aktarma klasörünü seçin ve metin ile resim dosyalarını OBS kaynaklarına bağlayın."
+    },
+    "install-lastfm": {
+      "title": "Yandex Music’ten Last.fm’e skroplama",
+      "description": "Last.fm hesabınızı bağlayın, Yandex Music’te bir parça çalın ve ilk skroplamanın dinleme geçmişinizde göründüğünü doğrulayın."
+    }
+  },
+  "uk": {
+    "keyboard-shortcuts": {
+      "title": "Гарячі клавіші для Яндекс Музики в Chrome",
+      "description": "Призначте клавіші для паузи, зміни треку й регулювання гучності. Дізнайтеся, як керувати музикою з інших програм і що робити, якщо комбінація не спрацьовує."
+    },
+    "obs-now-playing": {
+      "title": "Як вивести трек із Яндекс Музики в OBS Studio",
+      "description": "Додайте до сцени OBS назву пісні, виконавця й обкладинку. Виберіть папку для експорту та підключіть файли тексту й зображення до джерел OBS."
+    },
+    "install-lastfm": {
+      "title": "Скроблінг Яндекс Музики в Last.fm",
+      "description": "Підключіть обліковий запис Last.fm, увімкніть трек у Яндекс Музиці та перевірте перший скробл в історії прослуховувань. Є також запасний спосіб входу."
+    }
+  },
+  "zh-CN": {
+    "keyboard-shortcuts": {
+      "title": "在 Chrome 中设置 Yandex Music 快捷键",
+      "description": "为暂停、切歌和音量调节设置快捷键。了解如何在其他应用中控制播放，以及如何解决快捷键冲突。"
+    },
+    "obs-now-playing": {
+      "title": "在 OBS Studio 中显示 Yandex Music 正在播放的歌曲",
+      "description": "将歌名、歌手和专辑封面添加到 OBS 场景。选择导出文件夹，并将文本和图片文件关联到 OBS 来源。"
+    },
+    "install-lastfm": {
+      "title": "将 Yandex Music 收听记录同步到 Last.fm",
+      "description": "连接 Last.fm 账号，在 Yandex Music 中播放歌曲，然后在收听历史中确认首次记录。指南还介绍了另一种登录方式。"
+    }
+  },
+  "zh-TW": {
+    "keyboard-shortcuts": {
+      "title": "在 Chrome 設定 Yandex Music 快速鍵",
+      "description": "為暫停、切換歌曲和調整音量設定快速鍵。瞭解如何從其他應用程式控制播放，以及如何解決快速鍵衝突。"
+    },
+    "obs-now-playing": {
+      "title": "在 OBS Studio 顯示 Yandex Music 正在播放的歌曲",
+      "description": "將歌名、歌手和專輯封面加入 OBS 場景。選擇匯出資料夾，並將文字和圖片檔案連結至 OBS 來源。"
+    },
+    "install-lastfm": {
+      "title": "將 Yandex Music 聆聽紀錄同步至 Last.fm",
+      "description": "連結 Last.fm 帳號，在 Yandex Music 播放歌曲，然後到聆聽紀錄確認第一筆資料。指南也介紹了另一種登入方式。"
+    }
+  }
+}

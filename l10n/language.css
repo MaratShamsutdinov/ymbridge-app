@@ -108,3 +108,21 @@
   font-size: 100px !important;
 }
 :is(.tabPanel-title, .CTALayout-title).-rotate-text[data-ym-measure] > h2.title-text { width: max-content; }
+
+.statement .ym-guide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  margin-block-start: 1.2rem;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  text-wrap: balance;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.statement .ym-guide-link span { flex: none; }
+.statement .ym-guide-link:lang(he) {
+  font: 15px/1.5 Arial, sans-serif;
+}

@@ -10,6 +10,7 @@ import re
 import shutil
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import xml.etree.ElementTree as ET
+from .guide_seo import enhance_guide_page
 
 HERE = Path(__file__).parent
 ORIGIN = "https://ymbridge.app"
@@ -38,13 +39,16 @@ def localized(route, locale):
     return ("" if locale == "en" else "/" + locale) + route
 
 
-def store_link(url, locale):
+def store_link(url, locale, *, route):
     dest = urlsplit(url)
     params = dict(parse_qsl(dest.query, keep_blank_values=True))
-    params["hl"] = locale
-    content = params.get("utm_content", "")
-    if content.startswith("ru_"):
-        params["utm_content"] = locale + content[2:]
+    # Keep historical guide labels comparable with the legacy site's links.
+    # Only use build-time content, never the visitor's URL or identifiers.
+    language, _, content = params.get("utm_content", "").partition("_")
+    if language not in LOCALES or not re.fullmatch(r"guide-[a-z0-9-]+", content):
+        content = route.strip("/").replace("/", "-") or "home"
+    params.update(hl=locale, utm_source="ym_bridge_app", utm_medium="referral",
+                  utm_campaign="localized_site", utm_content=f"{locale}_{content}")
     return dest._replace(query=urlencode(params)).geturl()
 
 
@@ -201,8 +205,8 @@ class Page(HTMLParser):
             if (name in TEXT_ATTRIBUTES or (tag == "meta" and name == "content")) and CYRILLIC.search(value):
                 edits[name] = lambda locale, text=value: translate(text, locale, self.catalogs)
             elif tag == "a" and name == "href":
-                if value.partition("?")[0] == STORE_URL:
-                    edits[name] = partial(store_link, value)
+                if urlsplit(value)._replace(query="", fragment="").geturl().rstrip("/") == STORE_URL:
+                    edits[name] = partial(store_link, value, route=self.route)
                 else:
                     destination = self.internal_target(value)
                     if destination:
@@ -323,7 +327,7 @@ def generate(site, redirects):
         for locale in LOCALES:
             path = site / ("" if locale == "en" else locale) / relative
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(template.render(locale), encoding="utf-8")
+            path.write_text(enhance_guide_page(template.render(locale), route, locale), encoding="utf-8")
     shutil.copyfile(site / "404/index.html", site / "404.html")
     make_sitemap(site, routes)
     from .site_runtime import install_runtime
